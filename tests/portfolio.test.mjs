@@ -15,6 +15,7 @@ test("Required public assets exist", () => {
     "public/certificates/prompt-battle-2024.png",
     "public/certificates/typetrek-faceoff-2024.png",
     "public/resume/MD-Rokonuzzaman-Rokon-Resume.pdf",
+    "public/icon-192.png",
   ];
 
   for (const rel of requiredFiles) {
@@ -77,4 +78,10 @@ test("Recruiter Mode has been cleanly removed from src/", () => {
   const navSrc = fs.readFileSync(path.join(root, "src/components/Navbar.tsx"), "utf8");
   assert.equal(appSrc.includes("recruiterMode"), false);
   assert.equal(navSrc.includes("recruiterMode"), false);
+});
+
+test("V3 CinematicLoader contains exact greeting and safe timeout", () => {
+  const loaderSrc = fs.readFileSync(path.join(root, "src/components/CinematicLoader.tsx"), "utf8");
+  assert.match(loaderSrc, /Welcome to Rokon/);
+  assert.match(loaderSrc, /hardTimeout/);
 });

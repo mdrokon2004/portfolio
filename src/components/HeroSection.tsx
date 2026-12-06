@@ -9,7 +9,6 @@ import {
   Linkedin,
   Mail,
   Share2,
-  Sparkles,
 } from "lucide-react";
 import { PERSONAL_INFO, SITE_CONFIG } from "@/data/portfolio";
 
@@ -24,13 +23,15 @@ const HeroScene3D = dynamic(() => import("./HeroScene3D"), {
 
 interface HeroSectionProps {
   onOpenShare: () => void;
+  introReady?: boolean;
 }
 
-export function HeroSection({ onOpenShare }: HeroSectionProps) {
+export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps) {
   const fullName = PERSONAL_INFO.fullName; // "MD. Rokonuzzaman Rokon"
   const [reducedMotion, setReducedMotion] = useState(false);
   const [typedLength, setTypedLength] = useState(fullName.length);
   const [typingDone, setTypingDone] = useState(true);
+  const [titleStep, setTitleStep] = useState(3); // 0..3 staggered reveal
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,40 +40,51 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
     if (mq.matches) {
       setTypedLength(fullName.length);
       setTypingDone(true);
+      setTitleStep(3);
       return;
     }
 
-    // Play typing animation once per page visit
+    if (!introReady) return;
+
+    // Play full-name typing animation once per page visit after loader completes
     setTypedLength(0);
     setTypingDone(false);
+    setTitleStep(0);
 
     let index = 0;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+
     const startDelay = setTimeout(() => {
-      const interval = setInterval(() => {
+      intervalId = setInterval(() => {
         index += 1;
         setTypedLength(index);
         if (index >= fullName.length) {
-          clearInterval(interval);
+          if (intervalId) clearInterval(intervalId);
           setTypingDone(true);
+          // Coordinated staggered reveal of the three professional titles
+          setTimeout(() => setTitleStep(1), 120);
+          setTimeout(() => setTitleStep(2), 340);
+          setTimeout(() => setTitleStep(3), 560);
         }
-      }, 48);
-      return () => clearInterval(interval);
-    }, 180);
+      }, 45);
+    }, 120);
 
     const listener = (e: MediaQueryListEvent) => {
       setReducedMotion(e.matches);
       if (e.matches) {
         setTypedLength(fullName.length);
         setTypingDone(true);
+        setTitleStep(3);
       }
     };
     mq.addEventListener("change", listener);
 
     return () => {
       clearTimeout(startDelay);
+      if (intervalId) clearInterval(intervalId);
       mq.removeEventListener("change", listener);
     };
-  }, [fullName.length]);
+  }, [fullName.length, introReady]);
 
   return (
     <section
@@ -83,7 +95,7 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
         {/* Identity & Primary Actions */}
         <div className="relative z-10 lg:col-span-7">
           <div className="liquid-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#00E5FF]">
-            <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-block h-2 w-2 rounded-full bg-[#00E5FF]" />
             <span>{SITE_CONFIG.brand}</span>
             <span className="opacity-45">·</span>
             <span className="text-slate-300">{SITE_CONFIG.concept}</span>
@@ -96,7 +108,6 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
           {/* Zero-layout-shift Full Name Typing Animation */}
           <h1 className="font-display relative mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             <span className="sr-only">{fullName}</span>
-            {/* Invisible placeholder reserves exact height & width to prevent CLS */}
             <span aria-hidden="true" className="invisible select-none">
               {fullName}
             </span>
@@ -108,15 +119,57 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
             </span>
           </h1>
 
+          {/* Coordinated Staggered Reveal for the 3 Professional Titles */}
           <p
-            className={`mt-3 text-base font-medium text-[#00E5FF] transition-opacity duration-500 sm:text-lg ${
-              typingDone || reducedMotion ? "opacity-100" : "opacity-80"
-            }`}
+            aria-label={PERSONAL_INFO.title}
+            className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-medium sm:text-lg"
           >
-            {PERSONAL_INFO.title}
+            <span
+              className={`transition-all duration-500 ${
+                titleStep >= 1 || reducedMotion
+                  ? "translate-y-0 opacity-100 text-slate-200"
+                  : "translate-y-2 opacity-0"
+              }`}
+            >
+              Computer Science &amp; Engineering Student
+            </span>
+            <span
+              aria-hidden="true"
+              className={`text-slate-500 transition-opacity duration-300 ${
+                titleStep >= 2 || reducedMotion ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              |
+            </span>
+            <span
+              className={`transition-all duration-500 ${
+                titleStep >= 2 || reducedMotion
+                  ? "translate-y-0 opacity-100 text-[#00E5FF]"
+                  : "translate-y-2 opacity-0"
+              }`}
+            >
+              AI Data Annotator
+            </span>
+            <span
+              aria-hidden="true"
+              className={`text-slate-500 transition-opacity duration-300 ${
+                titleStep >= 3 || reducedMotion ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              |
+            </span>
+            <span
+              className={`transition-all duration-500 ${
+                titleStep >= 3 || reducedMotion
+                  ? "translate-y-0 opacity-100 text-[#8B5CF6]"
+                  : "translate-y-2 opacity-0"
+              }`}
+            >
+              Image Labeler
+            </span>
           </p>
 
-          <p className="font-display mt-2 text-lg font-semibold text-slate-200 sm:text-xl">
+          <p className="font-display mt-2.5 text-lg font-semibold text-slate-200 sm:text-xl">
             {SITE_CONFIG.tagline}
           </p>
 
@@ -187,7 +240,7 @@ export function HeroSection({ onOpenShare }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Interactive 3D Liquid Intelligence Sculpture */}
+        {/* Interactive 3D Data Alchemy Sculpture */}
         <div className="relative h-[320px] w-full sm:h-[380px] lg:col-span-5 lg:h-[460px]">
           <HeroScene3D reducedMotion={reducedMotion} />
         </div>

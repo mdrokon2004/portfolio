@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Navbar } from "./Navbar";
 import { SearchPalette } from "./SearchPalette";
 import { ShareDialog } from "./ShareDialog";
 import { LivingBackground } from "./LivingBackground";
 import { InteractiveCursor } from "./InteractiveCursor";
 import { ScrollJourneyIndicator } from "./ScrollJourneyIndicator";
+import { CinematicLoader } from "./CinematicLoader";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
 import { ExperienceSection } from "./ExperienceSection";
@@ -21,6 +22,11 @@ import { RokiCompanion } from "./RokiCompanion";
 export function PortfolioApp() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
+
+  const handleLoaderComplete = useCallback(() => {
+    setIntroReady(true);
+  }, []);
 
   // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
@@ -36,6 +42,7 @@ export function PortfolioApp() {
 
   return (
     <div className="bg-grid-dimension relative min-h-screen">
+      <CinematicLoader onComplete={handleLoaderComplete} />
       <LivingBackground />
       <InteractiveCursor />
       <ScrollJourneyIndicator />
@@ -46,7 +53,7 @@ export function PortfolioApp() {
       />
 
       <main id="main-content">
-        <HeroSection onOpenShare={() => setShareOpen(true)} />
+        <HeroSection introReady={introReady} onOpenShare={() => setShareOpen(true)} />
         <AboutSection />
         <ExperienceSection />
         <SkillsSection />

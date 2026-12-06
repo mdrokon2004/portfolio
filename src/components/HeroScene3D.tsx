@@ -6,7 +6,15 @@ import { Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 import { useTheme } from "./ThemeContext";
 
-function LiquidIntelligenceCore({
+interface FragmentSeed {
+  basePos: THREE.Vector3;
+  assembledPos: THREE.Vector3;
+  scale: number;
+  speed: number;
+  isCyan: boolean;
+}
+
+function DataAlchemySculpture({
   reducedMotion,
   isDark,
   lowPower,
@@ -20,52 +28,73 @@ function LiquidIntelligenceCore({
   const shellRef = useRef<THREE.Mesh>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
-  const nodesRef = useRef<THREE.Group>(null);
+  const fragmentRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const [assembled, setAssembled] = useState(false);
 
-  const nodes = useMemo(() => {
-    const pts: [number, number, number][] = [];
-    const count = lowPower ? 12 : 22;
+  const fragments: FragmentSeed[] = useMemo(() => {
+    const count = lowPower ? 12 : 24;
+    const list: FragmentSeed[] = [];
     for (let i = 0; i < count; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const r = 1.95;
-      pts.push([
-        r * Math.sin(phi) * Math.cos(theta),
-        r * Math.sin(phi) * Math.sin(theta),
-        r * Math.cos(phi),
-      ]);
+      const rBase = 1.85 + (i % 3) * 0.28;
+      const rAssembled = 1.48;
+      list.push({
+        basePos: new THREE.Vector3(
+          rBase * Math.sin(phi) * Math.cos(theta),
+          rBase * Math.sin(phi) * Math.sin(theta),
+          rBase * Math.cos(phi)
+        ),
+        assembledPos: new THREE.Vector3(
+          rAssembled * Math.sin(phi) * Math.cos(theta),
+          rAssembled * Math.sin(phi) * Math.sin(theta),
+          rAssembled * Math.cos(phi)
+        ),
+        scale: 0.065 + (i % 3) * 0.022,
+        speed: 0.6 + (i % 4) * 0.25,
+        isCyan: i % 2 === 0,
+      });
     }
-    return pts;
+    return list;
   }, [lowPower]);
+
+  const pointerVec = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, delta) => {
     if (reducedMotion) return;
 
-    // Scroll-driven 3D transformation (0..1 across first 1.5 viewports)
     const scrollProgress =
       typeof window !== "undefined"
         ? Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 1.15)))
         : 0;
 
+    // Project 2D pointer into 3D interaction plane
+    pointerVec.set(state.pointer.x * 2.4, state.pointer.y * 1.8, 0.8);
+
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * (0.16 + scrollProgress * 0.25);
-      const targetX = state.pointer.y * 0.22 + scrollProgress * 0.35;
-      const targetZ = -state.pointer.x * 0.18;
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.06);
-      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetZ, 0.06);
+      // Smooth inertia & damping toward pointer
+      groupRef.current.rotation.y += delta * (0.14 + scrollProgress * 0.22);
+      const targetX = state.pointer.y * 0.26 + scrollProgress * 0.35;
+      const targetZ = -state.pointer.x * 0.22;
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.055);
+      groupRef.current.rotation.z = THREE.MathUtils.lerp(groupRef.current.rotation.z, targetZ, 0.055);
       const targetScale = 1 - scrollProgress * 0.14;
-      groupRef.current.scale.setScalar(THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.08));
+      groupRef.current.scale.setScalar(
+        THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.07)
+      );
     }
 
     if (coreRef.current) {
-      coreRef.current.rotation.x += delta * 0.22;
-      coreRef.current.rotation.y += delta * 0.3;
+      coreRef.current.rotation.x += delta * (assembled ? 0.48 : 0.22);
+      coreRef.current.rotation.y += delta * (assembled ? 0.56 : 0.28);
     }
 
     if (shellRef.current) {
       shellRef.current.rotation.y -= delta * 0.14;
-      const shellExpand = 1 + scrollProgress * 0.28;
-      shellRef.current.scale.setScalar(THREE.MathUtils.lerp(shellRef.current.scale.x, shellExpand, 0.08));
+      const shellScale = assembled ? 0.92 : 1 + scrollProgress * 0.24;
+      shellRef.current.scale.setScalar(
+        THREE.MathUtils.lerp(shellRef.current.scale.x, shellScale, 0.07)
+      );
     }
 
     if (ring1Ref.current) {
@@ -78,15 +107,41 @@ function LiquidIntelligenceCore({
       ring2Ref.current.rotation.y = -0.4 + scrollProgress * 0.6;
     }
 
-    if (nodesRef.current) {
-      const dispersal = 1 + scrollProgress * 0.35;
-      nodesRef.current.scale.setScalar(THREE.MathUtils.lerp(nodesRef.current.scale.x, dispersal, 0.08));
-      nodesRef.current.rotation.y -= delta * 0.09;
-    }
+    // Data Alchemy fragment physics: pointer proximity repulsion + spring return
+    const t = state.clock.getElapsedTime();
+    fragmentRefs.current.forEach((mesh, idx) => {
+      if (!mesh) return;
+      const seed = fragments[idx];
+      const target = (assembled ? seed.assembledPos : seed.basePos).clone();
+      target.multiplyScalar(1 + scrollProgress * 0.22);
 
-    // Gentle camera parallax
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, state.pointer.x * 0.32, 0.04);
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, state.pointer.y * 0.22, 0.04);
+      // Gentle ambient float
+      target.y += Math.sin(t * seed.speed + idx) * 0.07;
+
+      // Pointer proximity repulsion
+      const dist = mesh.position.distanceTo(pointerVec);
+      if (dist < 1.35) {
+        const push = (1.35 - dist) * 0.42;
+        const dir = mesh.position.clone().sub(pointerVec).normalize();
+        target.add(dir.multiplyScalar(push));
+      }
+
+      mesh.position.lerp(target, 0.08);
+      mesh.rotation.x += delta * seed.speed * 0.7;
+      mesh.rotation.y += delta * seed.speed * 0.9;
+    });
+
+    // Smooth camera parallax
+    state.camera.position.x = THREE.MathUtils.lerp(
+      state.camera.position.x,
+      state.pointer.x * 0.36,
+      0.045
+    );
+    state.camera.position.y = THREE.MathUtils.lerp(
+      state.camera.position.y,
+      state.pointer.y * 0.24,
+      0.045
+    );
     state.camera.lookAt(0, 0, 0);
   });
 
@@ -95,9 +150,15 @@ function LiquidIntelligenceCore({
   const metalColor = isDark ? "#DCE7F5" : "#B8C7DC";
 
   return (
-    <Float speed={reducedMotion ? 0 : 1.5} rotationIntensity={0.22} floatIntensity={0.4}>
-      <group ref={groupRef}>
-        {/* Inner Liquid-Chrome Core */}
+    <Float speed={reducedMotion ? 0 : 1.4} rotationIntensity={0.2} floatIntensity={0.35}>
+      <group
+        ref={groupRef}
+        onClick={(e) => {
+          e.stopPropagation();
+          setAssembled((prev) => !prev);
+        }}
+      >
+        {/* Central Liquid-Chrome Intelligence Core */}
         <mesh ref={coreRef}>
           <icosahedronGeometry args={[0.72, lowPower ? 1 : 3]} />
           <meshPhysicalMaterial
@@ -111,9 +172,9 @@ function LiquidIntelligenceCore({
           />
         </mesh>
 
-        {/* Outer Refractive Apple-Glass Lattice Shell */}
+        {/* Refractive Glass Shell */}
         <mesh ref={shellRef}>
-          <dodecahedronGeometry args={[1.18, 0]} />
+          <dodecahedronGeometry args={[1.16, 0]} />
           <meshPhysicalMaterial
             color={cyanColor}
             transmission={0.78}
@@ -122,18 +183,17 @@ function LiquidIntelligenceCore({
             roughness={0.06}
             ior={1.48}
             thickness={0.75}
-            wireframe={false}
           />
         </mesh>
 
-        {/* Precision Wireframe Cage */}
+        {/* Organized Lattice Wireframe */}
         <mesh rotation={[0.4, 0.2, 0]}>
           <icosahedronGeometry args={[1.38, 1]} />
           <meshStandardMaterial
             color={cyanColor}
             wireframe
             transparent
-            opacity={isDark ? 0.18 : 0.24}
+            opacity={isDark ? (assembled ? 0.32 : 0.16) : assembled ? 0.38 : 0.22}
           />
         </mesh>
 
@@ -160,19 +220,27 @@ function LiquidIntelligenceCore({
           />
         </mesh>
 
-        {/* Neural Data Constellation Nodes */}
-        <group ref={nodesRef}>
-          {nodes.map((pos, idx) => (
-            <mesh key={idx} position={pos}>
-              <sphereGeometry args={[0.044, 12, 12]} />
-              <meshStandardMaterial
-                color={idx % 2 === 0 ? cyanColor : violetColor}
-                emissive={idx % 2 === 0 ? cyanColor : violetColor}
-                emissiveIntensity={isDark ? 1.6 : 0.8}
-              />
-            </mesh>
-          ))}
-        </group>
+        {/* Data Alchemy Floating Glass & Metallic Fragments */}
+        {fragments.map((frag, idx) => (
+          <mesh
+            key={idx}
+            ref={(el) => {
+              fragmentRefs.current[idx] = el;
+            }}
+            position={frag.basePos}
+            scale={frag.scale}
+          >
+            <octahedronGeometry args={[1, 0]} />
+            <meshPhysicalMaterial
+              color={frag.isCyan ? cyanColor : violetColor}
+              emissive={frag.isCyan ? cyanColor : violetColor}
+              emissiveIntensity={isDark ? 0.9 : 0.45}
+              metalness={0.75}
+              roughness={0.15}
+              clearcoat={1}
+            />
+          </mesh>
+        ))}
       </group>
     </Float>
   );
@@ -196,7 +264,11 @@ export default function HeroScene3D({ reducedMotion }: { reducedMotion: boolean 
       setWebglSupported(false);
     }
 
-    if (typeof navigator !== "undefined" && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) {
+    if (
+      typeof navigator !== "undefined" &&
+      navigator.hardwareConcurrency &&
+      navigator.hardwareConcurrency <= 4
+    ) {
       setLowPower(true);
     }
   }, []);
@@ -231,7 +303,12 @@ export default function HeroScene3D({ reducedMotion }: { reducedMotion: boolean 
   }
 
   return (
-    <div ref={containerRef} className="h-full w-full" aria-hidden="true">
+    <div
+      ref={containerRef}
+      className="relative h-full w-full cursor-pointer"
+      title="Data Alchemy: move pointer to interact, click core to assemble"
+      aria-hidden="true"
+    >
       <Canvas
         dpr={lowPower ? [1, 1.25] : [1, 1.75]}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
@@ -240,14 +317,26 @@ export default function HeroScene3D({ reducedMotion }: { reducedMotion: boolean 
       >
         <ambientLight intensity={isDark ? 0.5 : 0.85} />
         <directionalLight position={[4, 5, 4]} intensity={isDark ? 2.2 : 1.6} color="#FFFFFF" />
-        <pointLight position={[-4, 2, 3]} intensity={isDark ? 14 : 9} color={isDark ? "#00E5FF" : "#0284C7"} />
-        <pointLight position={[4, -3, -2]} intensity={isDark ? 12 : 8} color={isDark ? "#8B5CF6" : "#7C3AED"} />
-        <LiquidIntelligenceCore reducedMotion={reducedMotion} isDark={isDark} lowPower={lowPower} />
+        <pointLight
+          position={[-4, 2, 3]}
+          intensity={isDark ? 14 : 9}
+          color={isDark ? "#00E5FF" : "#0284C7"}
+        />
+        <pointLight
+          position={[4, -3, -2]}
+          intensity={isDark ? 12 : 8}
+          color={isDark ? "#8B5CF6" : "#7C3AED"}
+        />
+        <DataAlchemySculpture
+          reducedMotion={reducedMotion}
+          isDark={isDark}
+          lowPower={lowPower}
+        />
         {!reducedMotion && !lowPower && (
           <Sparkles
-            count={32}
+            count={30}
             scale={5}
-            size={1.7}
+            size={1.6}
             speed={0.32}
             color={isDark ? "#00E5FF" : "#0284C7"}
             opacity={isDark ? 0.5 : 0.35}
