@@ -68,18 +68,22 @@ export interface ResearchInterest {
   focusAreas: string[];
 }
 
-const rawSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
+const rawSiteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://rokonuzzaman-theta.vercel.app"
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 export const SITE_CONFIG = {
   brand: "ROKON.DEV",
   concept: "Into the Digital Dimension",
   tagline: "Turning Data Into Intelligence.",
-  lastUpdated: "December 6, 2026",
+  lastUpdated: "December 7, 2026",
   pageTitle: "MD. Rokonuzzaman Rokon | CSE Student & AI Data Annotator",
   metaDescription:
     "Personal portfolio of MD. Rokonuzzaman Rokon — Computer Science & Engineering student at Daffodil International University, AI Data Annotator, and Image Labeler.",
   productionUrl: rawSiteUrl,
-  proposedUrl: "https://rokonuzzaman.vercel.app",
+  proposedUrl: "https://rokonuzzaman-theta.vercel.app",
   isProductionConfigured: rawSiteUrl.length > 0 && !rawSiteUrl.includes("localhost"),
   githubUsername: "mdrokon2004",
   repoName: "portfolio",
