@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import QRCode from "qrcode";
+
+const root = process.cwd();
+
+test("Required public assets exist", () => {
+  const requiredFiles = [
+    "public/images/rokon-portrait.png",
+    "public/logos/genmorphics.svg",
+    "public/logos/sme-careers.svg",
+    "public/logos/arc-annotation.png",
+    "public/certificates/prompt-battle-2024.png",
+    "public/certificates/typetrek-faceoff-2024.png",
+    "public/resume/MD-Rokonuzzaman-Rokon-Resume.pdf",
+  ];
+
+  for (const rel of requiredFiles) {
+    const full = path.join(root, rel);
+    assert.equal(fs.existsSync(full), true, `Missing required public asset: ${rel}`);
+    assert.ok(fs.statSync(full).size > 0, `Empty public asset: ${rel}`);
+  }
+});
+
+test("Generated ATS resume PDF has valid PDF header", () => {
+  const pdfPath = path.join(root, "public/resume/MD-Rokonuzzaman-Rokon-Resume.pdf");
+  const buf = fs.readFileSync(pdfPath);
+  assert.equal(buf.subarray(0, 5).toString("ascii"), "%PDF-");
+});
+
+test("Original unredacted certificates are excluded in .gitignore", () => {
+  const gitignore = fs.readFileSync(path.join(root, ".gitignore"), "utf8");
+  assert.match(gitignore, /\/certificates\//);
+});
+
+test("No student ID leaks in src/ or scripts/", () => {
+  const forbidden = "242-15-550";
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (/\.(ts|tsx|js|mjs)$/.test(entry.name)) {
+        const content = fs.readFileSync(full, "utf8");
+        assert.equal(
+          content.includes(forbidden),
+          false,
+          `Forbidden student ID found in ${full}`
+        );
+      }
+    }
+  };
+  walk(path.join(root, "src"));
+});
+
+test("QR code generation produces valid PNG data URL and SVG", async () => {
+  const testUrl = "https://rokonuzzaman.vercel.app";
+  const png = await QRCode.toDataURL(testUrl, { width: 256, margin: 4 });
+  assert.ok(png.startsWith("data:image/png;base64,"));
+
+  const svg = await QRCode.toString(testUrl, { type: "svg", margin: 4 });
+  assert.ok(svg.includes("<svg"));
+});

@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #07090f;
+  --bg-graphite: #151b28;
+  --accent-cyan: #00e5ff;
+  --accent-violet: #8b5cf6;
+  --text-platinum: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(241, 245, 249, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--text-platinum);
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-platinum);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.glass-panel {
+  background: rgba(21, 27, 40, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 245, 249, 0.1);
+}
+
+.glass-panel-strong {
+  background: rgba(11, 15, 25, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(241, 245, 249, 0.14);
+}
+
+.bg-grid-dimension {
+  background-image:
+    linear-gradient(to right, rgba(241, 245, 249, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 245, 249, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.text-gradient-dimension {
+  background: linear-gradient(135deg, #f1f5f9 0%, #00e5ff 55%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Recruiter Mode & Print styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .glass-panel,
+  .glass-panel-strong {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    backdrop-filter: none !important;
+    color: #0f172a !important;
+  }
+  a {
+    color: #0f172a !important;
+    text-decoration: underline;
+  }
+}

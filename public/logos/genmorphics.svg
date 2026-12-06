@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff7a00" />
+          <stop offset="50%" stop-color="#00930c" />
+          <stop offset="100%" stop-color="#00930c" />
+        </linearGradient>
+      </defs>
+      <path d="M 90 95 
+              L 140 120 
+              L 140 160 
+              L 100 180 
+              L 20 140 
+              L 20 60 
+              L 60 40 
+              L 100 60 
+              L 140 40 
+              L 180 60 
+              L 180 140" 
+            fill="none" 
+            stroke="url(#logo-grad)" 
+            stroke-width="20" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" />
+    </svg>

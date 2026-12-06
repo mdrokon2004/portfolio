@@ -1,0 +1,87 @@
+import React from "react";
+import { Cpu, GraduationCap, Layers, MapPin } from "lucide-react";
+import { PERSONAL_INFO } from "@/data/portfolio";
+
+export function AboutSection() {
+  return (
+    <section id="about" className="relative py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 max-w-2xl">
+          <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00E5FF] uppercase">
+            01 · Digital Identity
+          </span>
+          <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            About Me
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Editorial Portrait Composition */}
+          <div className="lg:col-span-5">
+            <div className="glass-panel relative mx-auto max-w-sm overflow-hidden rounded-3xl p-3 shadow-2xl">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-[#00E5FF]/20 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-[#8B5CF6]/20 blur-3xl"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B101B]">
+                <img
+                  src={PERSONAL_INFO.photo}
+                  alt={`Professional portrait of ${PERSONAL_INFO.fullName}`}
+                  className="aspect-square w-full object-cover object-top"
+                />
+                <div className="border-t border-white/10 bg-[#07090F]/85 px-4 py-3 backdrop-blur-md">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-white">{PERSONAL_INFO.fullName}</span>
+                    <span className="inline-flex items-center gap-1 text-[#00E5FF]">
+                      <MapPin className="h-3 w-3" />
+                      {PERSONAL_INFO.location}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Editorial Bio & Core Pillars */}
+          <div className="space-y-6 lg:col-span-7">
+            <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              {PERSONAL_INFO.aboutParagraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
+              <div className="glass-panel rounded-2xl p-4">
+                <GraduationCap className="h-5 w-5 text-[#00E5FF]" />
+                <h3 className="mt-2.5 text-sm font-semibold text-white">Academic Focus</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  B.Sc. in Computer Science &amp; Engineering at {PERSONAL_INFO.university}.
+                </p>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-4">
+                <Layers className="h-5 w-5 text-[#8B5CF6]" />
+                <h3 className="mt-2.5 text-sm font-semibold text-white">AI Data Practice</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  Practical part-time experience in AI data annotation and image labeling.
+                </p>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-4">
+                <Cpu className="h-5 w-5 text-[#00E5FF]" />
+                <h3 className="mt-2.5 text-sm font-semibold text-white">Growth Mindset</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                  Analytical problem-solving, software development, and continuous learning.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
