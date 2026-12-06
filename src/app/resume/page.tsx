@@ -28,26 +28,33 @@ export default function ResumePage() {
         <article className="rounded-3xl bg-white p-8 shadow-2xl sm:p-12 print:rounded-none print:p-0 print:shadow-none">
           {/* Header */}
           <header className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 sm:flex-row sm:items-start">
-            <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-slate-950">
-                {PERSONAL_INFO.fullName}
-              </h1>
-              <p className="mt-1 text-sm font-semibold text-sky-700">{PERSONAL_INFO.title}</p>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
-                <span>{PERSONAL_INFO.location}</span>
-                <a href={`mailto:${PERSONAL_INFO.email}`} className="underline">
-                  {PERSONAL_INFO.email}
-                </a>
-                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="underline">
-                  github.com/{SITE_CONFIG.githubUsername}
-                </a>
-                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
-                  LinkedIn
-                </a>
-                <a href={portfolioUrl} target="_blank" rel="noopener noreferrer" className="underline">
-                  {portfolioUrl}
-                  {!SITE_CONFIG.isProductionConfigured ? " (Proposed)" : ""}
-                </a>
+            <div className="flex items-start gap-4">
+              <img
+                src={PERSONAL_INFO.photo}
+                alt={`Portrait of ${PERSONAL_INFO.fullName}`}
+                className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 object-cover object-top"
+              />
+              <div>
+                <h1 className="font-display text-3xl font-bold tracking-tight text-slate-950">
+                  {PERSONAL_INFO.fullName}
+                </h1>
+                <p className="mt-1 text-sm font-semibold text-sky-700">{PERSONAL_INFO.title}</p>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+                  <span>{PERSONAL_INFO.location}</span>
+                  <a href={`mailto:${PERSONAL_INFO.email}`} className="underline">
+                    {PERSONAL_INFO.email}
+                  </a>
+                  <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="underline">
+                    github.com/{SITE_CONFIG.githubUsername}
+                  </a>
+                  <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+                    LinkedIn
+                  </a>
+                  <a href={portfolioUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                    {portfolioUrl}
+                    {!SITE_CONFIG.isProductionConfigured ? " (Proposed)" : ""}
+                  </a>
+                </div>
               </div>
             </div>
             <ResumeQrBadge />

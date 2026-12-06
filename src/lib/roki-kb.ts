@@ -135,7 +135,7 @@ export function queryRokiAssistant(rawQuery: string): RokiResponse {
   }
 
   // Projects
-  if (/(project|renstone|hospital|voting|network|simulation|portfolio|work)/.test(q)) {
+  if (/(project|renstone|hospital|network|simulation|numerical|regex|regexforge|portfolio|work)/.test(q)) {
     const summary = PROJECTS.map((p) => `• ${p.title} (${p.category}): ${p.overview}`).join("\n");
     return {
       text: `Featured projects by Rokon:\n${summary}`,

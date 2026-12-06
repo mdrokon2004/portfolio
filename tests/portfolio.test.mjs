@@ -85,3 +85,12 @@ test("V3 CinematicLoader contains exact greeting and safe timeout", () => {
   assert.match(loaderSrc, /Welcome to Rokon/);
   assert.match(loaderSrc, /hardTimeout/);
 });
+
+test("Final 5-project list includes Numerical and Regex and excludes Voting System", () => {
+  const dataSrc = fs.readFileSync(path.join(root, "src/data/portfolio.ts"), "utf8");
+  assert.equal(dataSrc.includes("Bangladesh Online Voting System"), false);
+  assert.equal(dataSrc.includes("bd-online-voting"), false);
+  assert.match(dataSrc, /https:\/\/github\.com\/mdrokon2004\/Numerical-Methods-Project/);
+  assert.match(dataSrc, /https:\/\/github\.com\/mdrokon2004\/RegexForge-Interactive-Regex-Engine/);
+  assert.match(dataSrc, /https:\/\/renstone\.vercel\.app/);
+});

@@ -110,39 +110,41 @@ async function generateResumePdf() {
     });
   };
 
-  // Header
-  drawText("MD. ROKONUZZAMAN ROKON", left, y, 19, fontBold, dark);
-  y -= 17;
-  drawText("Computer Science & Engineering Student | AI Data Annotator | Image Labeler", left, y, 10.5, fontBold, accent);
-  y -= 15;
+  // Header with embedded professional photograph on left, info in middle, QR on right
+  const photoBytes = fs.readFileSync(portraitDest);
+  const photoImage = await pdfDoc.embedPng(photoBytes);
+  page.drawImage(photoImage, { x: left, y: 696, width: 64, height: 64 });
+
+  const headerX = left + 76;
+  drawText("MD. ROKONUZZAMAN ROKON", headerX, 744, 18, fontBold, dark);
+  drawText("CSE Student | AI Data Annotator | Image Labeler", headerX, 728, 10, fontBold, accent);
   drawText(
     "Dhaka, Bangladesh  |  mdrokonuzzaman021@gmail.com  |  github.com/mdrokon2004",
-    left,
-    y,
-    9,
+    headerX,
+    714,
+    8.5,
     fontReg,
     muted
   );
-  y -= 13;
   drawText(
-    `LinkedIn: linkedin.com/in/md-rokonuzzaman-rokon-1919a8329  |  Portfolio: ${portfolioUrl}${siteUrl ? "" : " (Proposed)"}`,
-    left,
-    y,
-    9,
+    `linkedin.com/in/md-rokonuzzaman-rokon-1919a8329  |  ${portfolioUrl}${siteUrl ? "" : " (Proposed)"}`,
+    headerX,
+    701,
+    8.2,
     fontReg,
     muted
   );
 
-  // Embed QR code in top-right if production URL is configured (or proposed preview)
+  // Embed QR code in top-right
   const qrBuffer = await QRCode.toBuffer(portfolioUrl, {
     width: 140,
     margin: 2,
     color: { dark: "#0F172A", light: "#FFFFFF" },
   });
   const qrImage = await pdfDoc.embedPng(qrBuffer);
-  page.drawImage(qrImage, { x: 506, y: 702, width: 58, height: 58 });
+  page.drawImage(qrImage, { x: 506, y: 698, width: 58, height: 58 });
 
-  y -= 16;
+  y = 682;
   drawLine(y);
   y -= 18;
 
@@ -222,20 +224,21 @@ async function generateResumePdf() {
   drawLine(y);
   y -= 18;
 
-  // Projects
+  // Projects (5 verified projects)
   drawText("PROJECTS", left, y, 10.5, fontBold, accent);
   y -= 15;
   const projRows = [
     ["RENSTONE E-commerce", "Custom-coded luxury e-commerce website (watches, pendants, rings, accessories) | renstone.vercel.app"],
     ["Hospital Management System", "Academic C programming project using data structures for doctor and patient records."],
-    ["Bangladesh Online Voting System", "Academic software engineering system design (voter auth, election workflows, UML diagrams)."],
     ["Computer Network Simulation", "Academic Cisco Packet Tracer exercises covering static routing and RIP configuration."],
+    ["Numerical Methods — Linear System Solver", "Python & Streamlit app solving Ax = b via Gauss-Jacobi and Gauss-Seidel | github.com/mdrokon2004/Numerical-Methods-Project"],
+    ["RegexForge — Interactive Regex Engine", "Custom Python regex compiler (Lexer, AST, NFA/DFA) | github.com/mdrokon2004/RegexForge-Interactive-Regex-Engine"],
   ];
   for (const [title, desc] of projRows) {
     drawText(title, left, y, 9.5, fontBold, dark);
-    y -= 12;
-    drawText(desc, left, y, 9, fontReg, muted);
-    y -= 14;
+    y -= 11.5;
+    drawText(desc, left, y, 8.3, fontReg, muted);
+    y -= 13.5;
   }
 
   drawLine(y);
@@ -243,9 +246,18 @@ async function generateResumePdf() {
 
   // Activities
   drawText("ACTIVITIES & TRAINING (2024)", left, y, 10.5, fontBold, accent);
-  y -= 14;
+  y -= 13;
   drawText(
-    "AI & ML Bootcamp (DIU NLP & ML Research Lab) | Data Science Lab (DIU) | CPC Lab (DIU) | Prompt Battle (Fall 2024) | TypeTrek Face-Off (Fall 2024)",
+    "AI & ML Bootcamp (DIU NLP & ML Research Lab)  |  Data Science Lab (DIU)  |  CPC Lab (DIU)",
+    left,
+    y,
+    8.5,
+    fontReg,
+    dark
+  );
+  y -= 12;
+  drawText(
+    "Prompt Battle — Prompt Engineering Contest (Fall 2024)  |  TypeTrek Face-Off (Fall 2024)",
     left,
     y,
     8.5,

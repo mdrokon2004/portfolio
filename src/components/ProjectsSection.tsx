@@ -4,11 +4,13 @@ import React, { useEffect, useState } from "react";
 import {
   AlertTriangle,
   ArrowUpRight,
+  Calculator,
   Code2,
   Eye,
+  Github,
   Network,
-  ShieldCheck,
   ShoppingBag,
+  Terminal,
   X,
 } from "lucide-react";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
@@ -18,8 +20,9 @@ function ConceptualPreview({ type, title }: { type: ProjectItem["previewType"]; 
   const iconMap = {
     ecommerce: <ShoppingBag className="h-7 w-7 text-[#00E5FF]" />,
     "c-system": <Code2 className="h-7 w-7 text-[#8B5CF6]" />,
-    "system-design": <ShieldCheck className="h-7 w-7 text-[#00E5FF]" />,
     network: <Network className="h-7 w-7 text-[#8B5CF6]" />,
+    numerical: <Calculator className="h-7 w-7 text-[#00E5FF]" />,
+    regex: <Terminal className="h-7 w-7 text-[#8B5CF6]" />,
   };
 
   return (
@@ -120,6 +123,18 @@ export function ProjectsSection() {
                   Project Details
                 </button>
 
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="liquid-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:border-[#00E5FF]/50"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    View Source Code
+                  </a>
+                )}
+
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -214,17 +229,30 @@ export function ProjectsSection() {
               )}
             </div>
 
-            {selectedProject.liveUrl && (
-              <div className="mt-6 border-t border-white/10 pt-4">
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00E5FF] px-4 py-2.5 text-xs font-semibold text-[#07090F] transition hover:brightness-110"
-                >
-                  Open Live Demo
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+            {(selectedProject.liveUrl || selectedProject.repoUrl) && (
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-white/10 pt-4">
+                {selectedProject.repoUrl && (
+                  <a
+                    href={selectedProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="liquid-pill inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition hover:border-[#00E5FF]/50"
+                  >
+                    <Github className="h-4 w-4" />
+                    View Source Code
+                  </a>
+                )}
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#00E5FF] px-4 py-2.5 text-xs font-semibold text-[#07090F] transition hover:brightness-110"
+                  >
+                    Open Live Demo
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
               </div>
             )}
           </div>

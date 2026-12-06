@@ -29,7 +29,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   disclaimer?: string;
-  previewType: "ecommerce" | "c-system" | "system-design" | "network";
+  previewType: "ecommerce" | "c-system" | "network" | "numerical" | "regex";
 }
 
 export interface EducationItem {
@@ -192,6 +192,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Designed and custom-coded the storefront presentation, catalog organization, and messaging-driven order workflow.",
     liveUrl: "https://renstone.vercel.app",
+    repoUrl: "https://github.com/mdrokon2004/RENSTONE",
     previewType: "ecommerce",
   },
   {
@@ -209,22 +210,6 @@ export const PROJECTS: ProjectItem[] = [
     previewType: "c-system",
   },
   {
-    id: "bd-online-voting",
-    title: "Bangladesh Online Voting System",
-    category: "Academic System Design",
-    status: "System Design",
-    overview:
-      "Academic software engineering system design covering voter authentication, election workflows, use case diagrams, and activity diagrams.",
-    objective:
-      "Model a secure, auditable digital election workflow from voter verification through ballot submission using formal software engineering diagrams.",
-    technologies: ["Software Engineering", "UML Use Case Diagrams", "Activity Diagrams", "System Architecture"],
-    contribution:
-      "Authored system workflow specifications, actor interactions, and behavioral modeling diagrams.",
-    disclaimer:
-      "Academic software engineering system design only — not an operational government voting platform.",
-    previewType: "system-design",
-  },
-  {
     id: "computer-network-sim",
     title: "Computer Network Simulation",
     category: "Academic Networking",
@@ -237,6 +222,37 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Configured router interfaces, routing tables, and connectivity verification across simulated subnets.",
     previewType: "network",
+  },
+  {
+    id: "numerical-methods-project",
+    title: "Numerical Methods — Linear System Solver",
+    category: "Academic Python & Streamlit",
+    status: "GitHub Repository",
+    overview:
+      "Streamlit web application solving n × n systems of linear equations (Ax = b) using Gauss-Jacobi and Gauss-Seidel iterative methods.",
+    objective:
+      "Implement both classical stationary iterative solvers from first principles with input validation, iteration-by-iteration error tracking, logarithmic convergence plots, and CSV export.",
+    technologies: ["Python", "Streamlit", "Gauss-Jacobi", "Gauss-Seidel", "Numerical Methods"],
+    contribution:
+      "Developed the interactive Streamlit application, iterative solvers, matrix validation, and convergence visualization.",
+    repoUrl: "https://github.com/mdrokon2004/Numerical-Methods-Project",
+    previewType: "numerical",
+  },
+  {
+    id: "regexforge-engine",
+    title: "RegexForge — Interactive Regex Engine",
+    category: "Compiler Design Lab",
+    status: "GitHub Repository",
+    overview:
+      "Interactive regular expression engine and compiler visualization platform for lexical analysis, AST construction, Thompson's NFA/DFA generation, and step-by-step string matching.",
+    objective:
+      "Build a custom regular expression compilation and execution pipeline from scratch without standard library regex modules.",
+    technologies: ["Python", "Lexer & Parser", "AST", "NFA / DFA", "Compiler Design"],
+    contribution:
+      "Lead contributor on the custom regex compilation pipeline, automata generation, and interactive string-matching interface.",
+    repoUrl: "https://github.com/mdrokon2004/RegexForge-Interactive-Regex-Engine",
+    liveUrl: "https://regexforge.onrender.com",
+    previewType: "regex",
   },
 ];
 
