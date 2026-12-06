@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolio";
+import { LiquidGlassCard } from "./LiquidGlassCard";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   programming: <Code2 className="h-5 w-5 text-[#00E5FF]" />,
@@ -21,7 +22,7 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   professional: <Brain className="h-5 w-5 text-[#8B5CF6]" />,
 };
 
-export function SkillsSection({ recruiterMode }: { recruiterMode: boolean }) {
+export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const visibleCategories =
@@ -47,12 +48,11 @@ export function SkillsSection({ recruiterMode }: { recruiterMode: boolean }) {
           </div>
 
           {/* Interactive Galaxy Filter Pills */}
-          {!recruiterMode && (
-            <div
-              role="tablist"
-              aria-label="Filter skill categories"
-              className="flex flex-wrap gap-2"
-            >
+          <div
+            role="tablist"
+            aria-label="Filter skill categories"
+            className="flex flex-wrap gap-2"
+          >
               <button
                 type="button"
                 role="tab"
@@ -84,14 +84,13 @@ export function SkillsSection({ recruiterMode }: { recruiterMode: boolean }) {
                 </button>
               ))}
             </div>
-          )}
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleCategories.map((category) => (
-            <div
+            <LiquidGlassCard
               key={category.id}
-              className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
+              className="flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
             >
               <div>
                 <div className="flex items-center gap-3">
@@ -115,7 +114,7 @@ export function SkillsSection({ recruiterMode }: { recruiterMode: boolean }) {
                   ))}
                 </ul>
               </div>
-            </div>
+            </LiquidGlassCard>
           ))}
         </div>
       </div>

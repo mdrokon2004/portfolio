@@ -458,6 +458,7 @@ export function AnnotationLabSection() {
             <div className="lg:col-span-8">
               <div
                 ref={stageRef}
+                data-no-custom-cursor="true"
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}

@@ -74,6 +74,7 @@ export const SITE_CONFIG = {
   brand: "ROKON.DEV",
   concept: "Into the Digital Dimension",
   tagline: "Turning Data Into Intelligence.",
+  lastUpdated: "December 6, 2026",
   pageTitle: "MD. Rokonuzzaman Rokon | CSE Student & AI Data Annotator",
   metaDescription:
     "Personal portfolio of MD. Rokonuzzaman Rokon — Computer Science & Engineering student at Daffodil International University, AI Data Annotator, and Image Labeler.",
@@ -380,3 +381,27 @@ export interface PublicationEntry {
 
 // Maintainable structure for future articles and research publications (currently empty).
 export const FUTURE_PUBLICATIONS: PublicationEntry[] = [];
+
+export interface CurrentFocusItem {
+  id: string;
+  title: string;
+  detail: string;
+}
+
+export const CURRENTLY_WORKING_ON: CurrentFocusItem[] = [
+  {
+    id: "focus-cse",
+    title: "B.Sc. in Computer Science & Engineering",
+    detail: "Undergraduate coursework and foundational software engineering studies at Daffodil International University.",
+  },
+  {
+    id: "focus-annotation",
+    title: "Part-Time AI Data Annotation & Image Labeling",
+    detail: "Contributing to structured visual datasets and quality annotation workflows across part-time roles.",
+  },
+  {
+    id: "focus-portfolio",
+    title: "Developing & Refining ROKON.DEV",
+    detail: "Iterating on interactive 3D web experiences, accessibility, and clean portfolio engineering.",
+  },
+];

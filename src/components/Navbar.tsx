@@ -2,16 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowUp,
-  Briefcase,
-  FileText,
-  Menu,
-  Search,
-  Share2,
-  X,
-} from "lucide-react";
+import { ArrowUp, FileText, Menu, Search, Share2, X } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { ThemeToggle } from "./ThemeToggle";
 
 export interface NavItem {
   id: string;
@@ -31,18 +24,11 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 interface NavbarProps {
-  recruiterMode: boolean;
-  onToggleRecruiterMode: () => void;
   onOpenSearch: () => void;
   onOpenShare: () => void;
 }
 
-export function Navbar({
-  recruiterMode,
-  onToggleRecruiterMode,
-  onOpenSearch,
-  onOpenShare,
-}: NavbarProps) {
+export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
   const [activeId, setActiveId] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -93,14 +79,14 @@ export function Navbar({
 
   return (
     <>
-      <header className="no-print fixed top-0 right-0 left-0 z-50 border-b border-white/10 bg-[#07090F]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <header className="no-print fixed top-2 right-0 left-0 z-50 px-3 sm:top-3 sm:px-6">
+        <div className="liquid-glass-strong mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-5">
           <a
             href="#home"
-            className="font-display flex items-center gap-2 text-base font-bold tracking-[0.18em] text-[#F1F5F9] transition-colors hover:text-[#00E5FF] sm:text-lg"
+            className="font-display flex items-center gap-2 text-sm font-bold tracking-[0.18em] transition-colors hover:text-[#00E5FF] sm:text-base"
           >
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#00E5FF] shadow-[0_0_12px_#00E5FF]" />
-            {SITE_CONFIG.brand}
+            <span>{SITE_CONFIG.brand}</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -112,9 +98,9 @@ export function Navbar({
                   key={item.id}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all ${
                     isActive
-                      ? "bg-[#00E5FF]/15 text-[#00E5FF]"
+                      ? "bg-[#00E5FF]/15 text-[#00E5FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                       : "text-slate-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
@@ -124,7 +110,7 @@ export function Navbar({
             })}
             <Link
               href="/resume"
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
             >
               Resume
             </Link>
@@ -136,11 +122,11 @@ export function Navbar({
               type="button"
               onClick={onOpenSearch}
               aria-label="Search portfolio (Ctrl+K)"
-              className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#151B28]/80 px-2.5 py-1.5 text-xs text-slate-300 transition hover:border-[#00E5FF]/40 hover:text-white"
+              className="liquid-pill flex h-9 items-center gap-2 rounded-full px-3 text-xs transition hover:border-[#00E5FF]/40"
             >
               <Search className="h-3.5 w-3.5 text-[#00E5FF]" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-slate-300 md:inline">
+              <kbd className="hidden rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] opacity-80 md:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -149,35 +135,20 @@ export function Navbar({
               type="button"
               onClick={onOpenShare}
               aria-label="Share Portfolio and QR Code"
-              className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-[#151B28]/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#00E5FF]/40 hover:text-[#00E5FF] sm:flex"
+              className="liquid-pill hidden h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition hover:border-[#00E5FF]/40 sm:flex"
             >
-              <Share2 className="h-3.5 w-3.5" />
+              <Share2 className="h-3.5 w-3.5 text-[#8B5CF6]" />
               <span className="hidden md:inline">Share</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onToggleRecruiterMode}
-              aria-pressed={recruiterMode}
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
-                recruiterMode
-                  ? "border-[#00E5FF] bg-[#00E5FF] text-[#07090F]"
-                  : "border-[#8B5CF6]/40 bg-[#8B5CF6]/15 text-[#E2E8F0] hover:border-[#8B5CF6] hover:bg-[#8B5CF6]/25"
-              }`}
-            >
-              <Briefcase className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">
-                {recruiterMode ? "Recruiter: ON" : "Recruiter Mode"}
-              </span>
-              <span className="sm:hidden">{recruiterMode ? "Recruiter" : "Brief"}</span>
-            </button>
+            <ThemeToggle />
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#151B28]/80 text-slate-200 transition hover:border-[#00E5FF]/40 xl:hidden"
+              className="liquid-pill flex h-9 w-9 items-center justify-center rounded-full xl:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -188,7 +159,7 @@ export function Navbar({
         {mobileOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="border-t border-white/10 bg-[#07090F]/95 px-4 py-4 backdrop-blur-xl xl:hidden"
+            className="liquid-glass-strong mx-auto mt-2 max-w-7xl rounded-2xl p-4 xl:hidden"
           >
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {NAV_ITEMS.map((item) => {
@@ -198,10 +169,10 @@ export function Navbar({
                     key={item.id}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                    className={`rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                       isActive
                         ? "bg-[#00E5FF]/15 text-[#00E5FF]"
-                        : "bg-[#151B28]/60 text-slate-200 hover:bg-[#151B28]"
+                        : "bg-white/5 text-slate-200 hover:bg-white/10"
                     }`}
                   >
                     {item.label}
@@ -211,7 +182,7 @@ export function Navbar({
               <Link
                 href="/resume"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 rounded-lg bg-[#151B28]/60 px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-[#151B28]"
+                className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10"
               >
                 <FileText className="h-4 w-4 text-[#00E5FF]" />
                 Resume
@@ -222,10 +193,10 @@ export function Navbar({
                   setMobileOpen(false);
                   onOpenShare();
                 }}
-                className="flex items-center gap-2 rounded-lg bg-[#151B28]/60 px-3 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-[#151B28]"
+                className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-white/10"
               >
                 <Share2 className="h-4 w-4 text-[#8B5CF6]" />
-                Share & QR
+                Share &amp; QR
               </button>
             </div>
           </nav>
@@ -238,7 +209,7 @@ export function Navbar({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="no-print fixed bottom-6 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#151B28]/90 text-[#00E5FF] shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-[#00E5FF]/50"
+          className="liquid-pill no-print fixed bottom-6 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full text-[#00E5FF] transition hover:scale-105"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
+import { LiquidGlassCard } from "./LiquidGlassCard";
 
 function ConceptualPreview({ type, title }: { type: ProjectItem["previewType"]; title: string }) {
   const iconMap = {
@@ -71,9 +72,9 @@ export function ProjectsSection() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {PROJECTS.map((project) => (
-            <article
+            <LiquidGlassCard
               key={project.id}
-              className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
+              className="flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
             >
               <div>
                 <ConceptualPreview type={project.previewType} title={project.title} />
@@ -131,7 +132,7 @@ export function ProjectsSection() {
                   </a>
                 )}
               </div>
-            </article>
+            </LiquidGlassCard>
           ))}
         </div>
       </div>

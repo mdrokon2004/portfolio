@@ -9,9 +9,11 @@ import {
   CreditCard,
   Download,
   Share2,
+  UserPlus,
   X,
 } from "lucide-react";
 import { PERSONAL_INFO, SITE_CONFIG } from "@/data/portfolio";
+import { downloadPublicVCard } from "@/lib/vcard";
 
 interface ShareDialogProps {
   open: boolean;
@@ -342,6 +344,15 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
           >
             <Download className="h-4 w-4 text-[#8B5CF6]" />
             Download QR (SVG)
+          </button>
+
+          <button
+            type="button"
+            onClick={downloadPublicVCard}
+            className="sm:col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-4 py-2.5 text-xs font-semibold text-[#00E5FF] transition hover:bg-[#00E5FF]/20"
+          >
+            <UserPlus className="h-4 w-4" />
+            Save Contact (.vcf vCard)
           </button>
         </div>
 

@@ -17,57 +17,102 @@ const HeroScene3D = dynamic(() => import("./HeroScene3D"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
-      <div className="h-56 w-56 rounded-full border border-[#00E5FF]/25 bg-gradient-to-br from-[#00E5FF]/10 via-[#151B28]/80 to-[#8B5CF6]/15 blur-[1px]" />
+      <div className="liquid-glass h-56 w-56 rounded-full" />
     </div>
   ),
 });
 
 interface HeroSectionProps {
-  recruiterMode: boolean;
   onOpenShare: () => void;
 }
 
-export function HeroSection({ recruiterMode, onOpenShare }: HeroSectionProps) {
+export function HeroSection({ onOpenShare }: HeroSectionProps) {
+  const fullName = PERSONAL_INFO.fullName; // "MD. Rokonuzzaman Rokon"
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [typedLength, setTypedLength] = useState(fullName.length);
+  const [typingDone, setTypingDone] = useState(true);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mq.matches);
-    const listener = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+
+    if (mq.matches) {
+      setTypedLength(fullName.length);
+      setTypingDone(true);
+      return;
+    }
+
+    // Play typing animation once per page visit
+    setTypedLength(0);
+    setTypingDone(false);
+
+    let index = 0;
+    const startDelay = setTimeout(() => {
+      const interval = setInterval(() => {
+        index += 1;
+        setTypedLength(index);
+        if (index >= fullName.length) {
+          clearInterval(interval);
+          setTypingDone(true);
+        }
+      }, 48);
+      return () => clearInterval(interval);
+    }, 180);
+
+    const listener = (e: MediaQueryListEvent) => {
+      setReducedMotion(e.matches);
+      if (e.matches) {
+        setTypedLength(fullName.length);
+        setTypingDone(true);
+      }
+    };
     mq.addEventListener("change", listener);
-    return () => mq.removeEventListener("change", listener);
-  }, []);
+
+    return () => {
+      clearTimeout(startDelay);
+      mq.removeEventListener("change", listener);
+    };
+  }, [fullName.length]);
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[88vh] items-center overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-24"
+      className="relative flex min-h-[88vh] items-center overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24"
     >
-      {/* Subtle Ambient Dimension Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#00E5FF]/8 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[420px] w-[420px] rounded-full bg-[#8B5CF6]/10 blur-[140px]"
-      />
-
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Identity & Primary Actions (Immediately Visible, No Waiting) */}
+        {/* Identity & Primary Actions */}
         <div className="relative z-10 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00E5FF]/25 bg-[#151B28]/75 px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#00E5FF]">
+          <div className="liquid-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#00E5FF]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{SITE_CONFIG.brand}</span>
-            <span className="text-slate-500">·</span>
+            <span className="opacity-45">·</span>
             <span className="text-slate-300">{SITE_CONFIG.concept}</span>
           </div>
 
-          <h1 className="font-display mt-5 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {PERSONAL_INFO.fullName}
+          <p className="mt-5 text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            Welcome to the portfolio of
+          </p>
+
+          {/* Zero-layout-shift Full Name Typing Animation */}
+          <h1 className="font-display relative mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span className="sr-only">{fullName}</span>
+            {/* Invisible placeholder reserves exact height & width to prevent CLS */}
+            <span aria-hidden="true" className="invisible select-none">
+              {fullName}
+            </span>
+            <span aria-hidden="true" className="absolute inset-0">
+              {fullName.slice(0, typedLength)}
+              {!typingDone && (
+                <span className="animate-caret ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] bg-[#00E5FF]" />
+              )}
+            </span>
           </h1>
 
-          <p className="mt-3 text-base font-medium text-[#00E5FF] sm:text-lg">
+          <p
+            className={`mt-3 text-base font-medium text-[#00E5FF] transition-opacity duration-500 sm:text-lg ${
+              typingDone || reducedMotion ? "opacity-100" : "opacity-80"
+            }`}
+          >
             {PERSONAL_INFO.title}
           </p>
 
@@ -79,7 +124,7 @@ export function HeroSection({ recruiterMode, onOpenShare }: HeroSectionProps) {
             {PERSONAL_INFO.intro}
           </p>
 
-          {/* Primary CTAs */}
+          {/* Primary Liquid Glass CTAs (Immediately Accessible) */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
@@ -92,15 +137,15 @@ export function HeroSection({ recruiterMode, onOpenShare }: HeroSectionProps) {
             <a
               href="/resume/MD-Rokonuzzaman-Rokon-Resume.pdf"
               download="MD-Rokonuzzaman-Rokon-Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#151B28]/90 px-5 py-3 text-sm font-semibold text-white transition hover:border-[#00E5FF]/50 hover:text-[#00E5FF]"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#00E5FF]/50"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4 text-[#00E5FF]" />
               Download Resume
             </a>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#8B5CF6]/50"
             >
               <Mail className="h-4 w-4 text-[#8B5CF6]" />
               Contact Me
@@ -114,7 +159,7 @@ export function HeroSection({ recruiterMode, onOpenShare }: HeroSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#151B28]/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-[#00E5FF]/40 hover:text-white"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#00E5FF]/40"
             >
               <Github className="h-4 w-4" />
               GitHub
@@ -125,7 +170,7 @@ export function HeroSection({ recruiterMode, onOpenShare }: HeroSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#151B28]/60 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-[#00E5FF]/40 hover:text-white"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#00E5FF]/40"
             >
               <Linkedin className="h-4 w-4" />
               LinkedIn
@@ -134,39 +179,17 @@ export function HeroSection({ recruiterMode, onOpenShare }: HeroSectionProps) {
             <button
               type="button"
               onClick={onOpenShare}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-[#8B5CF6] hover:text-white"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#8B5CF6]/50"
             >
-              <Share2 className="h-4 w-4 text-[#C4B5FD]" />
+              <Share2 className="h-4 w-4 text-[#8B5CF6]" />
               Share Portfolio
             </button>
           </div>
         </div>
 
-        {/* Interactive 3D Sculpture (or lightweight fallback in Recruiter Mode) */}
+        {/* Interactive 3D Liquid Intelligence Sculpture */}
         <div className="relative h-[320px] w-full sm:h-[380px] lg:col-span-5 lg:h-[460px]">
-          {recruiterMode ? (
-            <div className="glass-panel flex h-full w-full flex-col items-center justify-center rounded-3xl p-8 text-center">
-              <div className="text-xs font-semibold tracking-[0.2em] text-[#00E5FF]">
-                RECRUITER MODE ACTIVE
-              </div>
-              <p className="mt-3 text-sm text-slate-300">
-                3D animations are minimized for fast scanning and print readiness.
-              </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs text-slate-300">
-                <span className="rounded-full border border-white/10 bg-[#07090F]/70 px-3 py-1">
-                  B.Sc. in CSE · DIU
-                </span>
-                <span className="rounded-full border border-white/10 bg-[#07090F]/70 px-3 py-1">
-                  3 Part-Time AI Data Roles
-                </span>
-                <span className="rounded-full border border-white/10 bg-[#07090F]/70 px-3 py-1">
-                  {PERSONAL_INFO.location}
-                </span>
-              </div>
-            </div>
-          ) : (
-            <HeroScene3D reducedMotion={reducedMotion} />
-          )}
+          <HeroScene3D reducedMotion={reducedMotion} />
         </div>
       </div>
     </section>

@@ -63,3 +63,18 @@ test("QR code generation produces valid PNG data URL and SVG", async () => {
   const svg = await QRCode.toString(testUrl, { type: "svg", margin: 4 });
   assert.ok(svg.includes("<svg"));
 });
+
+test("vCard builder outputs valid public vCard 3.0 without private phone", () => {
+  const vcardSrc = fs.readFileSync(path.join(root, "src/lib/vcard.ts"), "utf8");
+  assert.match(vcardSrc, /BEGIN:VCARD/);
+  assert.match(vcardSrc, /VERSION:3\.0/);
+  assert.match(vcardSrc, /END:VCARD/);
+  assert.equal(vcardSrc.includes("TEL;"), false);
+});
+
+test("Recruiter Mode has been cleanly removed from src/", () => {
+  const appSrc = fs.readFileSync(path.join(root, "src/components/PortfolioApp.tsx"), "utf8");
+  const navSrc = fs.readFileSync(path.join(root, "src/components/Navbar.tsx"), "utf8");
+  assert.equal(appSrc.includes("recruiterMode"), false);
+  assert.equal(navSrc.includes("recruiterMode"), false);
+});

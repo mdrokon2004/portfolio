@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   Bot,
@@ -8,6 +8,7 @@ import {
   Fish,
   Gamepad2,
   Heart,
+  MessageSquare,
   Minimize2,
   Send,
   Sparkles,
@@ -17,12 +18,13 @@ import {
 import { ROKI_SUGGESTED_QUESTIONS, RokiAction, queryRokiAssistant } from "@/lib/roki-kb";
 import type { RokiMood } from "./RokiCat3D";
 import { RokiMiniGames } from "./RokiMiniGames";
+import { useTheme } from "./ThemeContext";
 
 const RokiCat3D = dynamic(() => import("./RokiCat3D"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
-      <img src="/icon.svg" alt="ROKI companion" className="h-20 w-20" />
+      <img src="/icon.svg" alt="ROKI companion" className="h-16 w-16" />
     </div>
   ),
 });
@@ -34,13 +36,24 @@ interface ChatMsg {
   actions?: RokiAction[];
 }
 
-export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
+const SPEECH_BUBBLES = [
+  "Meow! Want to explore?",
+  "Ask me about Rokon.",
+  "Let's play!",
+];
+
+export function RokiCompanion() {
+  const { theme, themeChangeCount } = useTheme();
   const [expanded, setExpanded] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [muted, setMuted] = useState(true); // Muted by default
+  const [muted, setMuted] = useState(true); // Sound OFF by default
   const [tab, setTab] = useState<"pet" | "assistant" | "games">("pet");
-  const [mood, setMood] = useState<RokiMood>("idle");
-  const [statusText, setStatusText] = useState("ROKI is awake & curious.");
+  const [mood, setMood] = useState<RokiMood>("walking");
+  const [statusText, setStatusText] = useState("ROKI is exploring its corner.");
+  const [speechBubble, setSpeechBubble] = useState<string | null>(null);
+  const [petStreak, setPetStreak] = useState(0);
+  const [heartSecret, setHeartSecret] = useState(false);
   const [pointerPos, setPointerPos] = useState({ x: 0, y: 0 });
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMsg[]>([
@@ -54,36 +67,97 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
-  const playChirp = (freq = 640) => {
-    if (muted || typeof window === "undefined") return;
+  // Remember sound preference locally (OFF by default)
+  useEffect(() => {
     try {
-      const AudioCtx =
-        window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.35, ctx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.05, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.17);
+      const savedMute = localStorage.getItem("rokon-roki-muted");
+      if (savedMute === "false") setMuted(false);
     } catch {
-      // Ignore Web Audio errors
+      // Ignore storage errors
     }
+  }, []);
+
+  const toggleMute = () => {
+    setMuted((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("rokon-roki-muted", String(next));
+      } catch {
+        // Ignore
+      }
+      return next;
+    });
   };
 
-  const resetIdleTimer = () => {
+  const playSound = useCallback(
+    (kind: "meow" | "purr" | "chime" | "win") => {
+      if (muted || typeof window === "undefined") return;
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (kind === "meow") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(480, ctx.currentTime + 0.22);
+          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else if (kind === "purr") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        } else if (kind === "win") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523, ctx.currentTime);
+          osc.frequency.setValueAtTime(659, ctx.currentTime + 0.09);
+          osc.frequency.setValueAtTime(784, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.05, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.36);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(680, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.16);
+        }
+      } catch {
+        // Ignore Web Audio errors
+      }
+    },
+    [muted]
+  );
+
+  const resetIdleTimer = useCallback(() => {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     idleTimerRef.current = setTimeout(() => {
       setMood("sleeping");
-      setStatusText("ROKI fell asleep... tap to wake!");
-    }, 28000);
-  };
+      setStatusText("ROKI is napping... tap to wake!");
+    }, 32000);
+  }, []);
 
+  // Autonomous corner playground behaviors
   useEffect(() => {
     resetIdleTimer();
     const onPointerMove = (e: PointerEvent) => {
@@ -92,39 +166,86 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
       setPointerPos({ x, y });
     };
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+    const autoBehavior = setInterval(() => {
+      setMood((curr) => {
+        if (curr === "sleeping") return curr;
+        const pool: RokiMood[] = ["walking", "sitting", "stretching", "peeking", "playful", "curious"];
+        return pool[Math.floor(Math.random() * pool.length)];
+      });
+    }, 7500);
+
+    // Occasional friendly speech bubble (never intrusive)
+    const bubbleTimer = setInterval(() => {
+      if (expanded || minimized || hidden) return;
+      const msg = SPEECH_BUBBLES[Math.floor(Math.random() * SPEECH_BUBBLES.length)];
+      setSpeechBubble(msg);
+      setTimeout(() => setSpeechBubble(null), 4000);
+    }, 22000);
+
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
+      clearInterval(autoBehavior);
+      clearInterval(bubbleTimer);
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     };
-  }, []);
+  }, [expanded, minimized, hidden, resetIdleTimer]);
+
+  // Secret Easter Egg: ROKI reacts when visitor switches theme!
+  useEffect(() => {
+    if (themeChangeCount === 0) return;
+    setMood("curious");
+    const msg = theme === "light" ? "Ooh, Pearl Glass mode!" : "Back to Obsidian Glass!";
+    setSpeechBubble(msg);
+    setStatusText(msg);
+    playSound("chime");
+    const t = setTimeout(() => setSpeechBubble(null), 3200);
+    return () => clearTimeout(t);
+  }, [theme, themeChangeCount, playSound]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, tab]);
-
-  if (recruiterMode) return null;
 
   if (hidden) {
     return (
       <button
         type="button"
         onClick={() => setHidden(false)}
-        className="no-print fixed right-5 bottom-6 z-40 flex items-center gap-2 rounded-full border border-[#00E5FF]/35 bg-[#151B28]/90 px-3.5 py-2 text-xs font-medium text-slate-200 shadow-lg backdrop-blur-md transition hover:border-[#00E5FF]"
+        className="liquid-pill no-print fixed right-4 bottom-5 z-40 flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium shadow-lg transition hover:border-[#00E5FF]"
       >
         <img src="/icon.svg" alt="" className="h-5 w-5" />
-        Show ROKI
+        Restore ROKI
       </button>
     );
   }
 
-  const triggerReaction = (nextMood: RokiMood, msg: string, freq = 660) => {
+  const triggerReaction = (
+    nextMood: RokiMood,
+    msg: string,
+    sound: "meow" | "purr" | "chime" | "win" = "chime"
+  ) => {
     setMood(nextMood);
     setStatusText(msg);
-    playChirp(freq);
+    playSound(sound);
     resetIdleTimer();
-    setTimeout(() => {
-      setMood((curr) => (curr === nextMood ? "curious" : curr));
-    }, 2600);
+  };
+
+  const handlePet = () => {
+    const nextStreak = petStreak + 1;
+    setPetStreak(nextStreak);
+    if (nextStreak >= 5) {
+      setHeartSecret(true);
+      triggerReaction("jumping", "ROKI adores you! ♥ (Secret unlocked)", "win");
+      setSpeechBubble("Purr~ ♥");
+      setTimeout(() => {
+        setHeartSecret(false);
+        setSpeechBubble(null);
+        setPetStreak(0);
+      }, 3500);
+    } else {
+      triggerReaction("happy", "Purr~ ROKI loved the petting!", "purr");
+    }
   };
 
   const handleSendQuery = (text: string) => {
@@ -137,7 +258,7 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
       { id: `r-${Date.now() + 1}`, sender: "roki", text: res.text, actions: res.actions },
     ]);
     setInput("");
-    triggerReaction("happy", "ROKI found that in the portfolio!", 720);
+    triggerReaction("happy", "ROKI found that in the portfolio!", "chime");
   };
 
   const handleActionClick = (action: RokiAction) => {
@@ -150,51 +271,130 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
   };
 
   return (
-    <div className="no-print fixed right-4 bottom-5 z-40 sm:right-6">
+    <div className="no-print fixed right-3 bottom-4 z-40 pb-[env(safe-area-inset-bottom)] sm:right-5 sm:bottom-5">
       {!expanded ? (
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setHidden(true)}
-            aria-label="Hide ROKI companion"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#151B28]/90 text-slate-400 shadow-md backdrop-blur-md hover:text-white"
-          >
-            <EyeOff className="h-3.5 w-3.5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setExpanded(true);
-              if (mood === "sleeping") {
-                triggerReaction("curious", "ROKI woke up!", 580);
-              }
-            }}
-            aria-label="Open ROKI AI Cat Companion and Portfolio Assistant"
-            className="group flex items-center gap-2.5 rounded-full border border-[#00E5FF]/40 bg-[#0B101B]/95 py-2 pr-4 pl-2.5 shadow-[0_0_28px_rgba(0,229,255,0.22)] backdrop-blur-xl transition hover:scale-[1.03] hover:border-[#00E5FF]"
-          >
-            <img src="/icon.svg" alt="ROKI" className="h-9 w-9" />
-            <div className="text-left">
-              <div className="font-display text-xs font-bold tracking-wider text-white">
-                ROKI
+        minimized ? (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setHidden(true)}
+              aria-label="Hide ROKI"
+              className="liquid-pill flex h-8 w-8 items-center justify-center rounded-full text-slate-400"
+            >
+              <EyeOff className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMinimized(false)}
+              aria-label="Open ROKI playground"
+              className="liquid-pill flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 text-xs font-semibold shadow-lg"
+            >
+              <img src="/icon.svg" alt="ROKI" className="h-7 w-7" />
+              <span>ROKI</span>
+            </button>
+          </div>
+        ) : (
+          /* Visible Autonomous Corner Playground */
+          <div className="relative flex flex-col items-end gap-1.5">
+            {speechBubble && (
+              <div className="liquid-glass-strong max-w-[190px] rounded-2xl rounded-br-sm px-3 py-1.5 text-[11px] font-medium shadow-lg">
+                {speechBubble}
               </div>
-              <div className="text-[10px] text-[#00E5FF]">Pet · Ask · Play</div>
+            )}
+
+            <div className="liquid-glass-strong relative w-32 overflow-hidden rounded-3xl p-2 shadow-2xl sm:w-40">
+              {/* Heart Easter Egg Overlay */}
+              {heartSecret && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-2xl text-pink-400 animate-bounce"
+                >
+                  ♥ ♥ ♥
+                </div>
+              )}
+
+              {/* Top Mini Controls */}
+              <div className="flex items-center justify-between px-1 pb-1">
+                <span className="font-display text-[10px] font-bold tracking-wider text-[#00E5FF]">
+                  ROKI
+                </span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={muted ? "Unmute ROKI sound" : "Mute ROKI sound"}
+                    className="rounded p-1 text-slate-400 hover:text-[#00E5FF]"
+                  >
+                    {muted ? <VolumeX className="h-3 w-3" /> : <Volume2 className="h-3 w-3 text-[#00E5FF]" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMinimized(true)}
+                    aria-label="Minimize ROKI playground"
+                    className="rounded p-1 text-slate-400 hover:text-white"
+                  >
+                    <Minimize2 className="h-3 w-3" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHidden(true)}
+                    aria-label="Hide ROKI"
+                    className="rounded p-1 text-slate-400 hover:text-white"
+                  >
+                    <EyeOff className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Bounded 3D Corner Playground */}
+              <div className="h-24 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07090F]/80 sm:h-28">
+                <RokiCat3D
+                  mood={mood}
+                  pointerPos={pointerPos}
+                  onPet={handlePet}
+                  showYarn={mood === "playful"}
+                />
+              </div>
+
+              {/* Quick Corner Actions */}
+              <div className="mt-1.5 flex items-center justify-between gap-1">
+                <button
+                  type="button"
+                  onClick={handlePet}
+                  className="flex-1 rounded-xl bg-white/5 py-1 text-[10px] font-medium hover:bg-white/10"
+                >
+                  Pet
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setExpanded(true);
+                    setTab("assistant");
+                  }}
+                  aria-label="Open ROKI Assistant and Games"
+                  className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#00E5FF] py-1 text-[10px] font-semibold text-[#07090F]"
+                >
+                  <MessageSquare className="h-2.5 w-2.5" />
+                  Open
+                </button>
+              </div>
             </div>
-          </button>
-        </div>
+          </div>
+        )
       ) : (
+        /* Expanded ROKI Panel */
         <div
           role="dialog"
           aria-label="ROKI Companion and Portfolio Assistant"
-          className="glass-panel-strong flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-3xl shadow-2xl"
+          className="liquid-glass-strong flex w-[calc(100vw-1.5rem)] max-w-[360px] flex-col overflow-hidden rounded-3xl shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div className="flex items-center gap-2">
               <img src="/icon.svg" alt="" className="h-6 w-6" />
               <div>
-                <div className="font-display text-xs font-bold tracking-wider text-white">
-                  ROKI COMPANION
+                <div className="font-display text-xs font-bold tracking-wider">
+                  ROKI PLAYGROUND
                 </div>
                 <div className="text-[10px] text-slate-400">Local Robotic Cat Assistant</div>
               </div>
@@ -202,9 +402,9 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setMuted((m) => !m)}
+                onClick={toggleMute}
                 aria-label={muted ? "Unmute ROKI audio" : "Mute ROKI audio"}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10"
               >
                 {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4 text-[#00E5FF]" />}
               </button>
@@ -212,15 +412,15 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
                 type="button"
                 onClick={() => setHidden(true)}
                 aria-label="Hide ROKI"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10"
               >
                 <EyeOff className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
-                aria-label="Minimize ROKI"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+                aria-label="Collapse ROKI panel"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10"
               >
                 <Minimize2 className="h-4 w-4" />
               </button>
@@ -228,12 +428,12 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
           </div>
 
           {/* Mode Tabs */}
-          <div className="grid grid-cols-3 border-b border-white/10 bg-[#07090F]/60 p-1.5 text-xs">
+          <div className="grid grid-cols-3 border-b border-white/10 bg-[#07090F]/40 p-1.5 text-xs">
             <button
               type="button"
               onClick={() => setTab("pet")}
               className={`flex items-center justify-center gap-1 rounded-xl py-1.5 font-medium transition ${
-                tab === "pet" ? "bg-[#00E5FF]/15 text-[#00E5FF]" : "text-slate-300 hover:text-white"
+                tab === "pet" ? "bg-[#00E5FF]/15 text-[#00E5FF]" : "text-slate-300"
               }`}
             >
               <Heart className="h-3.5 w-3.5" />
@@ -243,9 +443,7 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
               type="button"
               onClick={() => setTab("assistant")}
               className={`flex items-center justify-center gap-1 rounded-xl py-1.5 font-medium transition ${
-                tab === "assistant"
-                  ? "bg-[#00E5FF]/15 text-[#00E5FF]"
-                  : "text-slate-300 hover:text-white"
+                tab === "assistant" ? "bg-[#00E5FF]/15 text-[#00E5FF]" : "text-slate-300"
               }`}
             >
               <Bot className="h-3.5 w-3.5" />
@@ -255,9 +453,7 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
               type="button"
               onClick={() => setTab("games")}
               className={`flex items-center justify-center gap-1 rounded-xl py-1.5 font-medium transition ${
-                tab === "games"
-                  ? "bg-[#00E5FF]/15 text-[#00E5FF]"
-                  : "text-slate-300 hover:text-white"
+                tab === "games" ? "bg-[#00E5FF]/15 text-[#00E5FF]" : "text-slate-300"
               }`}
             >
               <Gamepad2 className="h-3.5 w-3.5" />
@@ -273,7 +469,8 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
                   <RokiCat3D
                     mood={mood}
                     pointerPos={pointerPos}
-                    onPet={() => triggerReaction("happy", "Purr~ ROKI loved the petting!", 740)}
+                    onPet={handlePet}
+                    showYarn={mood === "playful"}
                   />
                   <div className="pointer-events-none absolute right-2.5 bottom-2 left-2.5 text-center text-[11px] text-slate-300">
                     {statusText}
@@ -283,24 +480,24 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   <button
                     type="button"
-                    onClick={() => triggerReaction("happy", "Purr~ ROKI loved the petting!", 740)}
-                    className="flex items-center justify-center gap-1 rounded-xl border border-white/10 bg-[#151B28] py-2 text-xs font-medium text-slate-200 hover:border-[#00E5FF]/40"
+                    onClick={handlePet}
+                    className="liquid-pill flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-medium"
                   >
                     <Heart className="h-3.5 w-3.5 text-pink-400" />
                     Pet
                   </button>
                   <button
                     type="button"
-                    onClick={() => triggerReaction("happy", "Yum! Virtual fish delivered!", 820)}
-                    className="flex items-center justify-center gap-1 rounded-xl border border-white/10 bg-[#151B28] py-2 text-xs font-medium text-slate-200 hover:border-[#00E5FF]/40"
+                    onClick={() => triggerReaction("jumping", "Yum! Virtual fish delivered!", "meow")}
+                    className="liquid-pill flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-medium"
                   >
                     <Fish className="h-3.5 w-3.5 text-[#00E5FF]" />
                     Fish
                   </button>
                   <button
                     type="button"
-                    onClick={() => triggerReaction("playful", "ROKI is chasing the yarn ball!", 620)}
-                    className="flex items-center justify-center gap-1 rounded-xl border border-white/10 bg-[#151B28] py-2 text-xs font-medium text-slate-200 hover:border-[#8B5CF6]/40"
+                    onClick={() => triggerReaction("playful", "ROKI is chasing the yarn ball!", "chime")}
+                    className="liquid-pill flex items-center justify-center gap-1 rounded-xl py-2 text-xs font-medium"
                   >
                     <Sparkles className="h-3.5 w-3.5 text-[#8B5CF6]" />
                     Yarn
@@ -354,14 +551,13 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
                       key={q}
                       type="button"
                       onClick={() => handleSendQuery(q)}
-                      className="shrink-0 rounded-full border border-white/10 bg-[#151B28] px-2.5 py-1 text-[10px] text-slate-300 hover:border-[#00E5FF]/40 hover:text-white"
+                      className="shrink-0 rounded-full border border-white/10 bg-[#151B28] px-2.5 py-1 text-[10px] text-slate-300 hover:border-[#00E5FF]/40"
                     >
                       {q}
                     </button>
                   ))}
                 </div>
 
-                {/* Input */}
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -390,7 +586,7 @@ export function RokiCompanion({ recruiterMode }: { recruiterMode: boolean }) {
 
             {tab === "games" && (
               <RokiMiniGames
-                onRokiReact={(m) => triggerReaction(m, "ROKI is playing with you!", 780)}
+                onRokiReact={(m) => triggerReaction(m, "ROKI is playing with you!", "win")}
               />
             )}
           </div>

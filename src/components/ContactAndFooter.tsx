@@ -12,8 +12,10 @@ import {
   Mail,
   MapPin,
   Share2,
+  UserPlus,
 } from "lucide-react";
 import { PERSONAL_INFO, SITE_CONFIG } from "@/data/portfolio";
+import { downloadPublicVCard } from "@/lib/vcard";
 
 export function ContactAndFooter({ onOpenShare }: { onOpenShare: () => void }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -88,15 +90,26 @@ export function ContactAndFooter({ onOpenShare }: { onOpenShare: () => void }) {
               </div>
 
               <div className="flex flex-col gap-3 lg:col-span-5">
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-                    "Portfolio Inquiry — ROKON.DEV"
-                  )}`}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[#00E5FF] px-5 py-3 text-sm font-semibold text-[#07090F] shadow-[0_0_24px_rgba(0,229,255,0.22)] transition hover:brightness-110"
-                >
-                  <Mail className="h-4 w-4" />
-                  Send Direct Email
-                </a>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
+                      "Portfolio Inquiry — ROKON.DEV"
+                    )}`}
+                    className="flex items-center justify-center gap-2 rounded-xl bg-[#00E5FF] px-5 py-3 text-sm font-semibold text-[#07090F] shadow-[0_0_24px_rgba(0,229,255,0.22)] transition hover:brightness-110"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Send Email
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={downloadPublicVCard}
+                    className="liquid-pill flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#00E5FF]/50"
+                  >
+                    <UserPlus className="h-4 w-4 text-[#00E5FF]" />
+                    Save Contact
+                  </button>
+                </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <a
@@ -158,9 +171,12 @@ export function ContactAndFooter({ onOpenShare }: { onOpenShare: () => void }) {
           <div className="font-display font-semibold tracking-wider text-slate-300">
             {SITE_CONFIG.brand} — {SITE_CONFIG.concept}
           </div>
-          <div>
-            © {new Date().getFullYear()} {PERSONAL_INFO.fullName}. Built with verified public
-            information.
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span>
+              © {new Date().getFullYear()} {PERSONAL_INFO.fullName}.
+            </span>
+            <span className="opacity-40">·</span>
+            <span>Last Updated: {SITE_CONFIG.lastUpdated}</span>
           </div>
         </div>
       </footer>

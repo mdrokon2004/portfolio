@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Award, BookOpen, GraduationCap, Shield, X, ZoomIn } from "lucide-react";
 import { ACTIVITIES, CERTIFICATES, CertificateItem, EDUCATION } from "@/data/portfolio";
+import { LiquidGlassCard } from "./LiquidGlassCard";
 
 export function EducationAndAchievementsSection() {
   const [activeCert, setActiveCert] = useState<CertificateItem | null>(null);
@@ -118,9 +119,9 @@ export function EducationAndAchievementsSection() {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {CERTIFICATES.map((cert) => (
-                <article
+                <LiquidGlassCard
                   key={cert.id}
-                  className="glass-panel group overflow-hidden rounded-2xl p-4 transition hover:border-[#00E5FF]/45"
+                  className="group rounded-2xl p-4 transition hover:border-[#00E5FF]/45"
                 >
                   <button
                     type="button"
@@ -157,7 +158,7 @@ export function EducationAndAchievementsSection() {
                     <p className="mt-1 text-xs text-slate-300">{cert.subtitle}</p>
                     <p className="mt-1 text-[11px] text-slate-400">{cert.issuer}</p>
                   </div>
-                </article>
+                </LiquidGlassCard>
               ))}
             </div>
           </div>

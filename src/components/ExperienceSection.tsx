@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import { Briefcase, Calendar, ExternalLink } from "lucide-react";
 import { EXPERIENCE } from "@/data/portfolio";
+import { LiquidGlassCard } from "./LiquidGlassCard";
 
-export function ExperienceSection({ recruiterMode }: { recruiterMode: boolean }) {
+export function ExperienceSection() {
   const [selectedId, setSelectedId] = useState<string>(EXPERIENCE[0].id);
   const selected = EXPERIENCE.find((e) => e.id === selectedId) ?? EXPERIENCE[0];
 
@@ -24,9 +25,8 @@ export function ExperienceSection({ recruiterMode }: { recruiterMode: boolean })
           </p>
         </div>
 
-        {/* Desktop Interactive Career Orbit (hidden in Recruiter Mode for fast scanning) */}
-        {!recruiterMode && (
-          <div className="mb-12 hidden lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+        {/* Desktop Interactive Career Orbit */}
+        <div className="mb-12 hidden lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="glass-panel relative flex h-[380px] items-center justify-center rounded-3xl lg:col-span-6">
               {/* Orbital Rings */}
               <div
@@ -128,14 +128,13 @@ export function ExperienceSection({ recruiterMode }: { recruiterMode: boolean })
               </div>
             </div>
           </div>
-        )}
 
         {/* Accessible Career Cards / Mobile Vertical Timeline */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {EXPERIENCE.map((item) => (
-            <article
+            <LiquidGlassCard
               key={item.id}
-              className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
+              className="flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
             >
               <div>
                 <div className="flex items-center gap-3.5">
@@ -179,7 +178,7 @@ export function ExperienceSection({ recruiterMode }: { recruiterMode: boolean })
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
-            </article>
+            </LiquidGlassCard>
           ))}
         </div>
       </div>
