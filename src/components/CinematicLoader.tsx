@@ -22,6 +22,12 @@ export function CinematicLoader({ onComplete }: CinematicLoaderProps) {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let inIframe = false;
+    try {
+      inIframe = window.self !== window.top;
+    } catch {
+      inIframe = true;
+    }
     let alreadySeen = false;
     try {
       alreadySeen = sessionStorage.getItem("rokon-intro-seen") === "1";
@@ -29,7 +35,7 @@ export function CinematicLoader({ onComplete }: CinematicLoaderProps) {
       alreadySeen = false;
     }
 
-    if (reduced || alreadySeen) {
+    if (reduced || alreadySeen || inIframe) {
       onComplete();
       return;
     }
