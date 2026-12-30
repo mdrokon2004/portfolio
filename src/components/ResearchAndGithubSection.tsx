@@ -16,7 +16,11 @@ interface GithubRepo {
   html_url: string;
   language: string | null;
   updated_at: string;
+  archived: boolean;
 }
+
+// Older copies of this site and the profile page itself are not projects.
+const HIDDEN_REPOS = ["rokon-portfolio", "Rokon-sPortfolio", SITE_CONFIG.githubUsername];
 
 export function ResearchAndGithubSection() {
   const [repos, setRepos] = useState<GithubRepo[]>([]);
@@ -39,16 +43,19 @@ export function ResearchAndGithubSection() {
     }
 
     fetch(
-      `https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated&per_page=4`,
+      `https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated&per_page=100`,
       { headers: { Accept: "application/vnd.github+json" } }
     )
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((data: GithubRepo[]) => {
+      .then((all: GithubRepo[]) => {
         if (!active) return;
-        if (Array.isArray(data) && data.length > 0) {
+        const data = Array.isArray(all)
+          ? all.filter((r) => !r.archived && !HIDDEN_REPOS.includes(r.name)).slice(0, 4)
+          : [];
+        if (data.length > 0) {
           setRepos(data);
           setGithubStatus("ready");
           try {

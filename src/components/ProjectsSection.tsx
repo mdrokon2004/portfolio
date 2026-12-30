@@ -9,6 +9,7 @@ import {
   Eye,
   Github,
   Network,
+  PackageSearch,
   ShoppingBag,
   Terminal,
   X,
@@ -19,6 +20,7 @@ import { LiquidGlassCard } from "./LiquidGlassCard";
 function ConceptualPreview({ type, title }: { type: ProjectItem["previewType"]; title: string }) {
   const iconMap = {
     ecommerce: <ShoppingBag className="h-7 w-7 text-[#00E5FF]" />,
+    "lost-found": <PackageSearch className="h-7 w-7 text-[#00E5FF]" />,
     "c-system": <Code2 className="h-7 w-7 text-[#8B5CF6]" />,
     network: <Network className="h-7 w-7 text-[#8B5CF6]" />,
     numerical: <Calculator className="h-7 w-7 text-[#00E5FF]" />,

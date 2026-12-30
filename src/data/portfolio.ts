@@ -29,7 +29,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   disclaimer?: string;
-  previewType: "ecommerce" | "c-system" | "network" | "numerical" | "regex";
+  previewType: "ecommerce" | "lost-found" | "c-system" | "network" | "numerical" | "regex";
 }
 
 export interface EducationItem {
@@ -78,7 +78,7 @@ export const SITE_CONFIG = {
   brand: "ROKON.DEV",
   concept: "Into the Digital Dimension",
   tagline: "Turning Data Into Intelligence.",
-  lastUpdated: "December 7, 2026",
+  lastUpdated: "December 30, 2026",
   pageTitle: "MD. Rokonuzzaman Rokon | CSE Student & AI Data Annotator",
   metaDescription:
     "Personal portfolio of MD. Rokonuzzaman Rokon — Computer Science & Engineering student at Daffodil International University, AI Data Annotator, and Image Labeler.",
@@ -192,7 +192,7 @@ export const PROJECTS: ProjectItem[] = [
       "Custom-coded luxury e-commerce website for watches, pendants, rings, and accessories.",
     objective:
       "Deliver a refined storefront experience with structured product presentation, product management, and messaging-based order workflows.",
-    technologies: ["Custom Web Stack", "Responsive UI", "Product Management", "Vercel"],
+    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     contribution:
       "Designed and custom-coded the storefront presentation, catalog organization, and messaging-driven order workflow.",
     liveUrl: "https://renstone.vercel.app",
@@ -200,12 +200,27 @@ export const PROJECTS: ProjectItem[] = [
     previewType: "ecommerce",
   },
   {
+    id: "diu-lost-found",
+    title: "DIU Lost & Found",
+    category: "Database Systems Project",
+    status: "GitHub Repository",
+    overview:
+      "Campus lost and found system where students report items, search listings, and claim what belongs to them. Built by a team of five.",
+    objective:
+      "Give students one place to report and claim lost items, with admins reviewing reports and claims.",
+    technologies: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
+    contribution:
+      "Set up the initial project and later updated application pages and login behaviour, working with four teammates.",
+    repoUrl: "https://github.com/mdrokon2004/lost-and-found-management-system-diu",
+    previewType: "lost-found",
+  },
+  {
     id: "hospital-management",
     title: "Hospital Management System",
     category: "Academic C Project",
     status: "Academic Project",
     overview:
-      "Academic C programming project using data structures to manage doctor and patient information.",
+      "Academic C programming project using data structures to manage doctor and patient information. Built by a team of four.",
     objective:
       "Apply core C data structures to organize, search, and maintain structured records for doctors and patients in a console-based system.",
     technologies: ["C", "Data Structures", "File Handling"],
@@ -240,6 +255,7 @@ export const PROJECTS: ProjectItem[] = [
     contribution:
       "Developed the interactive Streamlit application, iterative solvers, matrix validation, and convergence visualization.",
     repoUrl: "https://github.com/mdrokon2004/Numerical-Methods-Project",
+    liveUrl: "https://numerical-methods-project-kvm9jwhggnbzbwcypyfmdt.streamlit.app/",
     previewType: "numerical",
   },
   {

@@ -2,6 +2,8 @@
 
 Personal portfolio website for **MD. Rokonuzzaman Rokon** (Computer Science & Engineering Student | AI Data Annotator | Image Labeler).
 
+![Portfolio home page](docs/screenshot.png)
+
 - **Live Portfolio:** https://rokonuzzaman-theta.vercel.app
 - **GitHub Repository:** https://github.com/mdrokon2004/portfolio
 

@@ -37,7 +37,7 @@ test("Original unredacted certificates are excluded in .gitignore", () => {
 });
 
 test("No student ID leaks in src/ or scripts/", () => {
-  const forbidden = "242-15-550";
+  const forbidden = /\b\d{3}-15-\d{3,4}\b/;
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
@@ -46,7 +46,7 @@ test("No student ID leaks in src/ or scripts/", () => {
       } else if (/\.(ts|tsx|js|mjs)$/.test(entry.name)) {
         const content = fs.readFileSync(full, "utf8");
         assert.equal(
-          content.includes(forbidden),
+          forbidden.test(content),
           false,
           `Forbidden student ID found in ${full}`
         );
@@ -54,6 +54,7 @@ test("No student ID leaks in src/ or scripts/", () => {
     }
   };
   walk(path.join(root, "src"));
+  walk(path.join(root, "scripts"));
 });
 
 test("QR code generation produces valid PNG data URL and SVG", async () => {
@@ -86,11 +87,12 @@ test("V3 CinematicLoader contains exact greeting and safe timeout", () => {
   assert.match(loaderSrc, /hardTimeout/);
 });
 
-test("Final 5-project list includes Numerical and Regex and excludes Voting System", () => {
+test("Project list includes Lost & Found, Numerical and Regex and excludes Voting System", () => {
   const dataSrc = fs.readFileSync(path.join(root, "src/data/portfolio.ts"), "utf8");
   assert.equal(dataSrc.includes("Bangladesh Online Voting System"), false);
   assert.equal(dataSrc.includes("bd-online-voting"), false);
   assert.match(dataSrc, /https:\/\/github\.com\/mdrokon2004\/Numerical-Methods-Project/);
   assert.match(dataSrc, /https:\/\/github\.com\/mdrokon2004\/RegexForge-Interactive-Regex-Engine/);
+  assert.match(dataSrc, /lost-and-found-management-system-diu/);
   assert.match(dataSrc, /https:\/\/renstone\.vercel\.app/);
 });

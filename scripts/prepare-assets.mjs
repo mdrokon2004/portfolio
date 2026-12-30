@@ -35,7 +35,7 @@ fs.copyFileSync(
 );
 console.log("Prepared company logos.");
 
-// 3. Permanently redact Student ID ("ID: 242-15-550") from public certificate copies
+// 3. Permanently redact Student ID from public certificate copies
 async function redactCertificate(srcName, rect) {
   const srcPath = path.join(root, "certificates", srcName);
   const destPath = path.join(publicDir, "certificates", srcName);
@@ -63,7 +63,7 @@ async function redactCertificate(srcName, rect) {
   console.log(`Redacted certificate (${w}x${h}):`, destPath);
 }
 
-// Prompt Battle 2024: ID: 242-15-550 is centered around x: 38%-67%, y: 43%-50%
+// Prompt Battle 2024: the ID line is centered around x: 38%-67%, y: 43%-50%
 await redactCertificate("prompt-battle-2024.png", {
   x: 0.36,
   y: 0.435,
@@ -71,7 +71,7 @@ await redactCertificate("prompt-battle-2024.png", {
   h: 0.058,
 });
 
-// TypeTrek Face-Off 2024: ID: 242-15-550 is centered around x: 38%-64%, y: 47%-53%
+// TypeTrek Face-Off 2024: the ID line is centered around x: 38%-64%, y: 47%-53%
 await redactCertificate("typetrek-faceoff-2024.png", {
   x: 0.36,
   y: 0.47,
