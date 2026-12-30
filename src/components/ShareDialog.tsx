@@ -43,7 +43,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
     QRCode.toDataURL(shareUrl, {
       width: 512,
       margin: 4,
-      color: { dark: "#07090F", light: "#FFFFFF" },
+      color: { dark: "#080D14", light: "#FFFFFF" },
       errorCorrectionLevel: "M",
     })
       .then((url) => {
@@ -54,7 +54,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
     QRCode.toString(shareUrl, {
       type: "svg",
       margin: 4,
-      color: { dark: "#07090F", light: "#FFFFFF" },
+      color: { dark: "#080D14", light: "#FFFFFF" },
       errorCorrectionLevel: "M",
     })
       .then((svg) => {
@@ -89,7 +89,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
     const hiResUrl = await QRCode.toDataURL(shareUrl, {
       width: 1024,
       margin: 4,
-      color: { dark: "#07090F", light: "#FFFFFF" },
+      color: { dark: "#080D14", light: "#FFFFFF" },
       errorCorrectionLevel: "H",
     });
     const a = document.createElement("a");
@@ -133,23 +133,23 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
 
       // Obsidian gradient background
       const grad = ctx.createLinearGradient(0, 0, 1050, 600);
-      grad.addColorStop(0, "#07090F");
-      grad.addColorStop(0.55, "#151B28");
-      grad.addColorStop(1, "#0B101B");
+      grad.addColorStop(0, "#080D14");
+      grad.addColorStop(0.55, "#141C28");
+      grad.addColorStop(1, "#0E1520");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1050, 600);
 
       // Subtle border
-      ctx.strokeStyle = "rgba(0, 229, 255, 0.35)";
+      ctx.strokeStyle = "rgba(0, 221, 245, 0.35)";
       ctx.lineWidth = 3;
       ctx.strokeRect(20, 20, 1010, 560);
 
       // Brand header
-      ctx.fillStyle = "#00E5FF";
+      ctx.fillStyle = "#00DDF5";
       ctx.font = "bold 24px sans-serif";
       ctx.fillText(SITE_CONFIG.brand, 56, 78);
 
-      ctx.fillStyle = "#8B5CF6";
+      ctx.fillStyle = "#A566FF";
       ctx.font = "600 18px sans-serif";
       ctx.fillText(SITE_CONFIG.tagline, 56, 108);
 
@@ -171,7 +171,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
         ctx.drawImage(photo, 56, 170, 160, 160);
         ctx.restore();
 
-        ctx.strokeStyle = "#00E5FF";
+        ctx.strokeStyle = "#00DDF5";
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(136, 250, 82, 0, Math.PI * 2);
@@ -179,7 +179,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
       }
 
       // Name & Title
-      ctx.fillStyle = "#F1F5F9";
+      ctx.fillStyle = "#E8EDF5";
       ctx.font = "bold 36px sans-serif";
       ctx.fillText(PERSONAL_INFO.fullName, 248, 226);
 
@@ -198,7 +198,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
       ctx.fillText(PERSONAL_INFO.email, 56, 468);
       ctx.fillText(PERSONAL_INFO.location, 56, 500);
 
-      ctx.fillStyle = "#00E5FF";
+      ctx.fillStyle = "#00DDF5";
       ctx.font = "600 20px sans-serif";
       ctx.fillText(shareUrl, 56, 540);
 
@@ -207,7 +207,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
       await QRCode.toCanvas(qrCanvas, shareUrl, {
         width: 240,
         margin: 3,
-        color: { dark: "#07090F", light: "#FFFFFF" },
+        color: { dark: "#080D14", light: "#FFFFFF" },
         errorCorrectionLevel: "H",
       });
       ctx.fillStyle = "#FFFFFF";
@@ -251,7 +251,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="font-display text-xs font-bold tracking-[0.2em] text-[#00E5FF]">
+            <span className="font-display text-xs font-bold tracking-[0.2em] text-[#00DDF5]">
               {SITE_CONFIG.brand}
             </span>
             <h2 className="mt-1 text-xl font-bold text-white">{PERSONAL_INFO.fullName}</h2>
@@ -279,7 +279,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
         )}
 
         {/* QR Code Preview */}
-        <div className="mt-5 flex flex-col items-center rounded-2xl border border-white/10 bg-[#0B101B] p-5">
+        <div className="mt-5 flex flex-col items-center rounded-2xl border border-white/10 bg-[#0E1520] p-5">
           <div className="rounded-xl bg-white p-3 shadow-lg">
             {qrDataUrl ? (
               <img
@@ -293,7 +293,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
               </div>
             )}
           </div>
-          <p className="mt-3 text-center font-mono text-xs text-[#00E5FF] break-all">
+          <p className="mt-3 text-center font-mono text-xs text-[#00DDF5] break-all">
             {shareUrl}
           </p>
         </div>
@@ -303,7 +303,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#151B28] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-[#00E5FF]/50"
+            className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#141C28] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-[#00DDF5]/50"
           >
             {copied ? (
               <>
@@ -312,7 +312,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4 text-[#00E5FF]" />
+                <Copy className="h-4 w-4 text-[#00DDF5]" />
                 Copy Portfolio Link
               </>
             )}
@@ -322,7 +322,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
             type="button"
             onClick={handleDownloadBusinessCard}
             disabled={cardBusy}
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/20 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#8B5CF6]/30 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-xl border border-[#A566FF]/50 bg-[#A566FF]/20 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#A566FF]/30 disabled:opacity-60"
           >
             <CreditCard className="h-4 w-4 text-[#C4B5FD]" />
             {cardBusy ? "Generating Card..." : "Digital Business Card"}
@@ -333,7 +333,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
             onClick={handleDownloadPng}
             className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-medium text-slate-200 transition hover:bg-white/10"
           >
-            <Download className="h-4 w-4 text-[#00E5FF]" />
+            <Download className="h-4 w-4 text-[#00DDF5]" />
             Download QR (PNG)
           </button>
 
@@ -342,14 +342,14 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
             onClick={handleDownloadSvg}
             className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-medium text-slate-200 transition hover:bg-white/10"
           >
-            <Download className="h-4 w-4 text-[#8B5CF6]" />
+            <Download className="h-4 w-4 text-[#A566FF]" />
             Download QR (SVG)
           </button>
 
           <button
             type="button"
             onClick={downloadPublicVCard}
-            className="sm:col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-4 py-2.5 text-xs font-semibold text-[#00E5FF] transition hover:bg-[#00E5FF]/20"
+            className="sm:col-span-2 flex items-center justify-center gap-2 rounded-xl border border-[#00DDF5]/35 bg-[#00DDF5]/10 px-4 py-2.5 text-xs font-semibold text-[#00DDF5] transition hover:bg-[#00DDF5]/20"
           >
             <UserPlus className="h-4 w-4" />
             Save Contact (.vcf vCard)
@@ -362,7 +362,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
             <button
               type="button"
               onClick={handleNativeShare}
-              className="flex items-center gap-1.5 rounded-lg bg-[#00E5FF] px-3.5 py-2 text-xs font-semibold text-[#07090F] transition hover:opacity-90"
+              className="flex items-center gap-1.5 rounded-lg bg-[#00DDF5] px-3.5 py-2 text-xs font-semibold text-[#080D14] transition hover:opacity-90"
             >
               <Share2 className="h-3.5 w-3.5" />
               Native Share
@@ -372,7 +372,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-white/10 bg-[#151B28] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-emerald-400/40 hover:text-emerald-300"
+            className="rounded-lg border border-white/10 bg-[#141C28] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-emerald-400/40 hover:text-emerald-300"
           >
             Share on WhatsApp
           </a>
@@ -380,7 +380,7 @@ export function ShareDialog({ open, onClose }: ShareDialogProps) {
             href={linkedInShareUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-white/10 bg-[#151B28] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-400/40 hover:text-sky-300"
+            className="rounded-lg border border-white/10 bg-[#141C28] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-400/40 hover:text-sky-300"
           >
             Share on LinkedIn
           </a>

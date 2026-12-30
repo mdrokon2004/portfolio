@@ -18,7 +18,7 @@ const inter = Inter({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07090F" },
+    { media: "(prefers-color-scheme: dark)", color: "#080D14" },
     { media: "(prefers-color-scheme: light)", color: "#F5F7FB" },
   ],
   width: "device-width",
@@ -119,10 +119,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen antialiased selection:bg-[#00E5FF]/25 selection:text-[#00E5FF]">
+      <body className="min-h-screen antialiased selection:bg-[#00DDF5]/25 selection:text-[#00DDF5]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#00E5FF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07090F]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#00DDF5] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#080D14]"
         >
           Skip to main content
         </a>

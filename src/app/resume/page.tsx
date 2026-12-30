@@ -21,7 +21,7 @@ export default function ResumePage() {
     : SITE_CONFIG.proposedUrl;
 
   return (
-    <main className="min-h-screen bg-[#07090F] px-4 py-10 text-slate-900 sm:px-6 lg:px-8 print:bg-white print:p-0">
+    <main className="min-h-screen bg-[#080D14] px-4 py-10 text-slate-900 sm:px-6 lg:px-8 print:bg-white print:p-0">
       <div className="mx-auto max-w-4xl">
         <ResumePrintToolbar />
 

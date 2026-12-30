@@ -24,7 +24,7 @@ export function ThemeToggle() {
           }`}
         />
         <Moon
-          className={`absolute h-4 w-4 text-[#00E5FF] transition-all duration-300 ${
+          className={`absolute h-4 w-4 text-[#00DDF5] transition-all duration-300 ${
             isDark ? "scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0"
           }`}
         />

@@ -23,7 +23,7 @@ export function EducationAndAchievementsSection() {
       <section id="education" className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-2xl">
-            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00E5FF] uppercase">
+            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00DDF5] uppercase">
               06 · Academic Journey
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -36,14 +36,14 @@ export function EducationAndAchievementsSection() {
               <div key={item.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[31px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#07090F] sm:-left-[39px] ${
-                    idx === 0 ? "bg-[#00E5FF] shadow-[0_0_12px_#00E5FF]" : "bg-[#8B5CF6]"
+                  className={`absolute -left-[31px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#080D14] sm:-left-[39px] ${
+                    idx === 0 ? "bg-[#00DDF5] shadow-[0_0_12px_#00DDF5]" : "bg-[#A566FF]"
                   }`}
                 />
                 <div className="glass-panel rounded-2xl p-6">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#00E5FF]">
+                      <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#00DDF5]">
                         <GraduationCap className="h-4 w-4" />
                         <span>{item.field}</span>
                       </div>
@@ -53,11 +53,11 @@ export function EducationAndAchievementsSection() {
                       <p className="mt-1 text-sm text-slate-300">{item.degree}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-white/15 bg-[#07090F]/80 px-3 py-1 text-xs font-medium text-slate-200">
+                      <span className="rounded-full border border-white/15 bg-[#080D14]/80 px-3 py-1 text-xs font-medium text-slate-200">
                         {item.statusOrYear}
                       </span>
                       {item.gpa && (
-                        <span className="rounded-full border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-3 py-1 text-xs font-semibold text-[#00E5FF]">
+                        <span className="rounded-full border border-[#00DDF5]/35 bg-[#00DDF5]/10 px-3 py-1 text-xs font-semibold text-[#00DDF5]">
                           {item.gpa}
                         </span>
                       )}
@@ -74,7 +74,7 @@ export function EducationAndAchievementsSection() {
       <section id="achievements" className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-2xl">
-            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#8B5CF6] uppercase">
+            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#A566FF] uppercase">
               07 · Activities &amp; Certificates
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -90,13 +90,13 @@ export function EducationAndAchievementsSection() {
             {ACTIVITIES.map((act) => (
               <div key={act.id} className="glass-panel rounded-2xl p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#E2E8F0]">
+                  <span className="rounded-full border border-[#A566FF]/40 bg-[#A566FF]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#E2E8F0]">
                     {act.category}
                   </span>
                   <span className="font-mono text-xs text-slate-400">{act.year}</span>
                 </div>
                 <h3 className="font-display mt-3 text-base font-bold text-white">{act.title}</h3>
-                <p className="mt-1 text-xs font-medium text-[#00E5FF]">{act.organizer}</p>
+                <p className="mt-1 text-xs font-medium text-[#00DDF5]">{act.organizer}</p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">{act.description}</p>
               </div>
             ))}
@@ -106,13 +106,13 @@ export function EducationAndAchievementsSection() {
           <div className="mt-14">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Award className="h-5 w-5 text-[#00E5FF]" />
+                <Award className="h-5 w-5 text-[#00DDF5]" />
                 <h3 className="font-display text-xl font-bold text-white">
                   Certificate Gallery
                 </h3>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
-                <Shield className="h-3.5 w-3.5 text-[#8B5CF6]" />
+                <Shield className="h-3.5 w-3.5 text-[#A566FF]" />
                 Student IDs permanently redacted for public privacy
               </span>
             </div>
@@ -121,7 +121,7 @@ export function EducationAndAchievementsSection() {
               {CERTIFICATES.map((cert) => (
                 <LiquidGlassCard
                   key={cert.id}
-                  className="group rounded-2xl p-4 transition hover:border-[#00E5FF]/45"
+                  className="group rounded-2xl p-4 transition hover:border-[#00DDF5]/45"
                 >
                   <button
                     type="button"
@@ -135,7 +135,7 @@ export function EducationAndAchievementsSection() {
                       className="aspect-[841/595] w-full object-contain transition duration-300 group-hover:scale-[1.02]"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition group-hover:bg-black/35 group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#07090F]/90 px-3.5 py-1.5 text-xs font-semibold text-[#00E5FF] shadow-lg">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080D14]/90 px-3.5 py-1.5 text-xs font-semibold text-[#00DDF5] shadow-lg">
                         <ZoomIn className="h-3.5 w-3.5" />
                         Click to expand
                       </span>
@@ -144,7 +144,7 @@ export function EducationAndAchievementsSection() {
 
                   <div className="mt-4 px-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold tracking-wider text-[#00E5FF] uppercase">
+                      <span className="text-[11px] font-semibold tracking-wider text-[#00DDF5] uppercase">
                         {cert.year}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
@@ -180,7 +180,7 @@ export function EducationAndAchievementsSection() {
           >
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold text-[#00E5FF]">{activeCert.year}</span>
+                <span className="text-xs font-semibold text-[#00DDF5]">{activeCert.year}</span>
                 <h3 className="font-display text-lg font-bold text-white sm:text-xl">
                   {activeCert.title}
                 </h3>

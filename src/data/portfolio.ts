@@ -29,6 +29,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   disclaimer?: string;
+  image?: { src: string; alt: string };
   previewType: "ecommerce" | "lost-found" | "c-system" | "network" | "numerical" | "regex";
 }
 
@@ -81,7 +82,7 @@ export const SITE_CONFIG = {
   lastUpdated: "December 30, 2026",
   pageTitle: "MD. Rokonuzzaman Rokon | CSE Student & AI Data Annotator",
   metaDescription:
-    "Personal portfolio of MD. Rokonuzzaman Rokon — Computer Science & Engineering student at Daffodil International University, AI Data Annotator, and Image Labeler.",
+    "Personal portfolio of MD. Rokonuzzaman Rokon — Computer Science & Engineering student at Daffodil International University who builds web apps and Python tools, and works in AI data annotation and image labeling.",
   productionUrl: rawSiteUrl,
   proposedUrl: "https://rokonuzzaman-theta.vercel.app",
   isProductionConfigured: rawSiteUrl.length > 0 && !rawSiteUrl.includes("localhost"),
@@ -99,9 +100,9 @@ export const PERSONAL_INFO = {
   email: "mdrokonuzzaman021@gmail.com",
   github: "https://github.com/mdrokon2004",
   linkedin: "https://www.linkedin.com/in/md-rokonuzzaman-rokon-1919a8329/",
-  photo: "/images/rokon-portrait.png",
+  photo: "/images/rokon-portrait.webp",
   intro:
-    "I'm a Computer Science & Engineering student with practical experience in AI data annotation and image labeling. I am passionate about artificial intelligence, software development, and building meaningful digital solutions.",
+    "I'm a Computer Science & Engineering student who builds web apps and Python tools, and I work part-time in AI data annotation and image labeling. I am passionate about artificial intelligence, software development, and building meaningful digital solutions.",
   aboutParagraphs: [
     "I am an undergraduate student pursuing a B.Sc. in Computer Science & Engineering at Daffodil International University in Dhaka, Bangladesh. My academic foundation spans structured programming, data structures, software system design, and computer networking.",
     "Alongside my studies, I work part-time in the AI data industry as a Data & Image Annotator and Image Labeler across multiple teams. Working directly with visual datasets has sharpened my attention to detail, consistency, and understanding of how high-quality labeled data powers modern computer vision systems.",
@@ -151,6 +152,21 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: ["C", "C++", "Python", "Java"],
   },
   {
+    id: "web",
+    title: "Web Development",
+    description: "Languages, frameworks, and databases used in the projects on this site.",
+    skills: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Three.js",
+      "PHP",
+      "MySQL",
+    ],
+  },
+  {
     id: "ai-data",
     title: "AI & Data",
     description: "Practical industry experience in dataset preparation and prompt craft.",
@@ -184,6 +200,26 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "regexforge-engine",
+    title: "RegexForge — Interactive Regex Engine",
+    category: "Compiler Design Lab",
+    status: "Live",
+    overview:
+      "Interactive regular expression engine and compiler visualization platform for lexical analysis, AST construction, Thompson's NFA/DFA generation, and step-by-step string matching.",
+    objective:
+      "Build a custom regular expression compilation and execution pipeline from scratch without standard library regex modules.",
+    technologies: ["Python", "Lexer & Parser", "AST", "NFA / DFA", "Compiler Design"],
+    contribution:
+      "Lead contributor on the custom regex compilation pipeline, automata generation, and interactive string-matching interface.",
+    repoUrl: "https://github.com/mdrokon2004/RegexForge-Interactive-Regex-Engine",
+    liveUrl: "https://regexforge.onrender.com",
+    previewType: "regex",
+    image: {
+      src: "/images/projects/regexforge.webp",
+      alt: "RegexForge workspace showing a regular expression and its token, NFA and DFA counts",
+    },
+  },
+  {
     id: "renstone-ecommerce",
     title: "RENSTONE E-commerce",
     category: "Web Application",
@@ -198,6 +234,10 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://renstone.vercel.app",
     repoUrl: "https://github.com/mdrokon2004/RENSTONE",
     previewType: "ecommerce",
+    image: {
+      src: "/images/projects/renstone.webp",
+      alt: "RENSTONE storefront home page",
+    },
   },
   {
     id: "diu-lost-found",
@@ -246,7 +286,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "numerical-methods-project",
     title: "Numerical Methods — Linear System Solver",
     category: "Academic Python & Streamlit",
-    status: "GitHub Repository",
+    status: "Live",
     overview:
       "Streamlit web application solving n × n systems of linear equations (Ax = b) using Gauss-Jacobi and Gauss-Seidel iterative methods.",
     objective:
@@ -257,22 +297,10 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/mdrokon2004/Numerical-Methods-Project",
     liveUrl: "https://numerical-methods-project-kvm9jwhggnbzbwcypyfmdt.streamlit.app/",
     previewType: "numerical",
-  },
-  {
-    id: "regexforge-engine",
-    title: "RegexForge — Interactive Regex Engine",
-    category: "Compiler Design Lab",
-    status: "GitHub Repository",
-    overview:
-      "Interactive regular expression engine and compiler visualization platform for lexical analysis, AST construction, Thompson's NFA/DFA generation, and step-by-step string matching.",
-    objective:
-      "Build a custom regular expression compilation and execution pipeline from scratch without standard library regex modules.",
-    technologies: ["Python", "Lexer & Parser", "AST", "NFA / DFA", "Compiler Design"],
-    contribution:
-      "Lead contributor on the custom regex compilation pipeline, automata generation, and interactive string-matching interface.",
-    repoUrl: "https://github.com/mdrokon2004/RegexForge-Interactive-Regex-Engine",
-    liveUrl: "https://regexforge.onrender.com",
-    previewType: "regex",
+    image: {
+      src: "/images/projects/numerical-methods.webp",
+      alt: "Linear system solver showing its settings and a convergence chart",
+    },
   },
 ];
 
@@ -405,18 +433,6 @@ export const RESEARCH_INTERESTS: ResearchInterest[] = [
     focusAreas: ["Performance Analytics", "Team Dynamics", "Cognitive Ergonomics"],
   },
 ];
-
-export interface PublicationEntry {
-  id: string;
-  title: string;
-  venue: string;
-  year: string;
-  status: string;
-  link?: string;
-}
-
-// Maintainable structure for future articles and research publications (currently empty).
-export const FUTURE_PUBLICATIONS: PublicationEntry[] = [];
 
 export interface CurrentFocusItem {
   id: string;

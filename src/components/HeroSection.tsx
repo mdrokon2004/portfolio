@@ -11,15 +11,10 @@ import {
   Share2,
 } from "lucide-react";
 import { PERSONAL_INFO, SITE_CONFIG } from "@/data/portfolio";
+import { CubeFallback } from "./hero/CubeFallback";
+import { useTheme } from "./ThemeContext";
 
-const HeroScene3D = dynamic(() => import("./HeroScene3D"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
-      <div className="liquid-glass h-56 w-56 rounded-full" />
-    </div>
-  ),
-});
+const GlassCube = dynamic(() => import("./hero/GlassCube"), { ssr: false, loading: () => <CubeFallback /> });
 
 interface HeroSectionProps {
   onOpenShare: () => void;
@@ -28,6 +23,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps) {
   const fullName = PERSONAL_INFO.fullName; // "MD. Rokonuzzaman Rokon"
+  const { theme } = useTheme();
+  const [cubeReady, setCubeReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [typedLength, setTypedLength] = useState(fullName.length);
   const [typingDone, setTypingDone] = useState(true);
@@ -86,6 +83,17 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
     };
   }, [fullName.length, introReady]);
 
+  // The 3D code waits until the page itself is up and the browser has a quiet moment.
+  useEffect(() => {
+    if (!introReady) return;
+    const idle = window.requestIdleCallback?.(() => setCubeReady(true), { timeout: 1200 });
+    const timer = idle === undefined ? setTimeout(() => setCubeReady(true), 300) : undefined;
+    return () => {
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      clearTimeout(timer);
+    };
+  }, [introReady]);
+
   return (
     <section
       id="home"
@@ -94,8 +102,8 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* Identity & Primary Actions */}
         <div className="relative z-10 lg:col-span-7">
-          <div className="liquid-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#00E5FF]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#00E5FF]" />
+          <div className="liquid-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wider text-[#00DDF5]">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#00DDF5]" />
             <span>{SITE_CONFIG.brand}</span>
             <span className="opacity-45">·</span>
             <span className="text-slate-300">{SITE_CONFIG.concept}</span>
@@ -112,9 +120,11 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
               {fullName}
             </span>
             <span aria-hidden="true" className="absolute inset-0">
-              {fullName.slice(0, typedLength)}
+              <span className={typingDone ? "name-shimmer" : undefined}>
+                {fullName.slice(0, typedLength)}
+              </span>
               {!typingDone && (
-                <span className="animate-caret ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] bg-[#00E5FF]" />
+                <span className="animate-caret ml-0.5 inline-block h-[0.9em] w-[3px] translate-y-[0.08em] bg-[#00DDF5]" />
               )}
             </span>
           </h1>
@@ -144,7 +154,7 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
             <span
               className={`transition-all duration-500 ${
                 titleStep >= 2 || reducedMotion
-                  ? "translate-y-0 opacity-100 text-[#00E5FF]"
+                  ? "translate-y-0 opacity-100 text-[#00DDF5]"
                   : "translate-y-2 opacity-0"
               }`}
             >
@@ -161,7 +171,7 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
             <span
               className={`transition-all duration-500 ${
                 titleStep >= 3 || reducedMotion
-                  ? "translate-y-0 opacity-100 text-[#8B5CF6]"
+                  ? "translate-y-0 opacity-100 text-[#A566FF]"
                   : "translate-y-2 opacity-0"
               }`}
             >
@@ -181,7 +191,7 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#00E5FF] px-5 py-3 text-sm font-semibold text-[#07090F] shadow-[0_0_24px_rgba(0,229,255,0.28)] transition hover:brightness-110"
+              className="btn-shine inline-flex items-center gap-2 rounded-xl bg-[#00DDF5] px-5 py-3 text-sm font-semibold text-[#080D14] shadow-[0_0_24px_rgba(0,221,245,0.28)] transition hover:brightness-110"
             >
               Explore My Work
               <ArrowRight className="h-4 w-4" />
@@ -190,17 +200,17 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
             <a
               href="/resume/MD-Rokonuzzaman-Rokon-Resume.pdf"
               download="MD-Rokonuzzaman-Rokon-Resume.pdf"
-              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#00E5FF]/50"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#00DDF5]/50"
             >
-              <Download className="h-4 w-4 text-[#00E5FF]" />
+              <Download className="h-4 w-4 text-[#00DDF5]" />
               Download Resume
             </a>
 
             <a
               href="#contact"
-              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#8B5CF6]/50"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:border-[#A566FF]/50"
             >
-              <Mail className="h-4 w-4 text-[#8B5CF6]" />
+              <Mail className="h-4 w-4 text-[#A566FF]" />
               Contact Me
             </a>
           </div>
@@ -212,7 +222,7 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#00E5FF]/40"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#00DDF5]/40"
             >
               <Github className="h-4 w-4" />
               GitHub
@@ -223,7 +233,7 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#00E5FF]/40"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#00DDF5]/40"
             >
               <Linkedin className="h-4 w-4" />
               LinkedIn
@@ -232,17 +242,17 @@ export function HeroSection({ onOpenShare, introReady = true }: HeroSectionProps
             <button
               type="button"
               onClick={onOpenShare}
-              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#8B5CF6]/50"
+              className="liquid-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition hover:border-[#A566FF]/50"
             >
-              <Share2 className="h-4 w-4 text-[#8B5CF6]" />
+              <Share2 className="h-4 w-4 text-[#A566FF]" />
               Share Portfolio
             </button>
           </div>
         </div>
 
-        {/* Interactive 3D Data Alchemy Sculpture */}
+        {/* Interactive glass physics cube */}
         <div className="relative h-[320px] w-full sm:h-[380px] lg:col-span-5 lg:h-[460px]">
-          <HeroScene3D reducedMotion={reducedMotion} />
+          {cubeReady ? <GlassCube dark={theme === "dark"} reducedMotion={reducedMotion} /> : <CubeFallback />}
         </div>
       </div>
     </section>

@@ -8,10 +8,10 @@ import { SITE_CONFIG } from "@/data/portfolio";
 
 export function ResumePrintToolbar() {
   return (
-    <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#151B28]/80 px-4 py-3 backdrop-blur-md">
+    <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#141C28]/80 px-4 py-3 backdrop-blur-md">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 hover:text-[#00E5FF]"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 hover:text-[#00DDF5]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Portfolio
@@ -21,7 +21,7 @@ export function ResumePrintToolbar() {
         <a
           href="/resume/MD-Rokonuzzaman-Rokon-Resume.pdf"
           download="MD-Rokonuzzaman-Rokon-Resume.pdf"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#00E5FF] px-4 py-2 text-xs font-semibold text-[#07090F] transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#00DDF5] px-4 py-2 text-xs font-semibold text-[#080D14] transition hover:brightness-110"
         >
           <Download className="h-3.5 w-3.5" />
           Download ATS PDF
@@ -29,9 +29,9 @@ export function ResumePrintToolbar() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-[#00E5FF]/50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:border-[#00DDF5]/50"
         >
-          <Printer className="h-3.5 w-3.5 text-[#00E5FF]" />
+          <Printer className="h-3.5 w-3.5 text-[#00DDF5]" />
           Print / Save PDF
         </button>
       </div>

@@ -34,7 +34,8 @@ npm run build
 
 ## Updating Content
 - All verified personal info, experience, skills, projects, education, activities, certificates, and research interests are centralized in `src/data/portfolio.ts`.
-- ROKI's local knowledge-based assistant is powered by `src/lib/roki-kb.ts` using `src/data/portfolio.ts`.
+- Roki's artwork is Kibo from [Pippo Mascot](https://github.com/codewithevilxd/pippo) (MIT, see `public/sprites/roki/LICENSE.txt`).
+- Roki's chat answers only from local portfolio data, with no AI service: see `src/lib/roki-kb.ts` using `src/data/portfolio.ts`.
 - After updating `src/data/portfolio.ts`, re-run `node scripts/prepare-assets.mjs` to regenerate the ATS-friendly PDF resume in `public/resume/`.
 
 ## Privacy & Asset Attribution

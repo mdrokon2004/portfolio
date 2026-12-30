@@ -83,9 +83,9 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
         <div className="liquid-glass-strong mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-5">
           <a
             href="#home"
-            className="font-display flex items-center gap-2 text-sm font-bold tracking-[0.18em] transition-colors hover:text-[#00E5FF] sm:text-base"
+            className="font-display flex items-center gap-2 text-sm font-bold tracking-[0.18em] transition-colors hover:text-[#00DDF5] sm:text-base"
           >
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#00E5FF] shadow-[0_0_12px_#00E5FF]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#00DDF5] shadow-[0_0_12px_#00DDF5]" />
             <span>{SITE_CONFIG.brand}</span>
           </a>
 
@@ -100,7 +100,7 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
                   aria-current={isActive ? "page" : undefined}
                   className={`rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all ${
                     isActive
-                      ? "bg-[#00E5FF]/15 text-[#00E5FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                      ? "bg-[#00DDF5]/15 text-[#00DDF5] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                       : "text-slate-300 hover:bg-white/5 hover:text-white"
                   }`}
                 >
@@ -122,9 +122,9 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
               type="button"
               onClick={onOpenSearch}
               aria-label="Search portfolio (Ctrl+K)"
-              className="liquid-pill flex h-9 items-center gap-2 rounded-full px-3 text-xs transition hover:border-[#00E5FF]/40"
+              className="liquid-pill flex h-9 items-center gap-2 rounded-full px-3 text-xs transition hover:border-[#00DDF5]/40"
             >
-              <Search className="h-3.5 w-3.5 text-[#00E5FF]" />
+              <Search className="h-3.5 w-3.5 text-[#00DDF5]" />
               <span className="hidden sm:inline">Search</span>
               <kbd className="hidden rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] opacity-80 md:inline">
                 Ctrl+K
@@ -135,9 +135,9 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
               type="button"
               onClick={onOpenShare}
               aria-label="Share Portfolio and QR Code"
-              className="liquid-pill hidden h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition hover:border-[#00E5FF]/40 sm:flex"
+              className="liquid-pill hidden h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition hover:border-[#00DDF5]/40 sm:flex"
             >
-              <Share2 className="h-3.5 w-3.5 text-[#8B5CF6]" />
+              <Share2 className="h-3.5 w-3.5 text-[#A566FF]" />
               <span className="hidden md:inline">Share</span>
             </button>
 
@@ -171,7 +171,7 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                       isActive
-                        ? "bg-[#00E5FF]/15 text-[#00E5FF]"
+                        ? "bg-[#00DDF5]/15 text-[#00DDF5]"
                         : "bg-white/5 text-slate-200 hover:bg-white/10"
                     }`}
                   >
@@ -184,7 +184,7 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10"
               >
-                <FileText className="h-4 w-4 text-[#00E5FF]" />
+                <FileText className="h-4 w-4 text-[#00DDF5]" />
                 Resume
               </Link>
               <button
@@ -195,7 +195,7 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
                 }}
                 className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-left text-sm font-medium text-slate-200 hover:bg-white/10"
               >
-                <Share2 className="h-4 w-4 text-[#8B5CF6]" />
+                <Share2 className="h-4 w-4 text-[#A566FF]" />
                 Share &amp; QR
               </button>
             </div>
@@ -209,7 +209,7 @@ export function Navbar({ onOpenSearch, onOpenShare }: NavbarProps) {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="liquid-pill no-print fixed bottom-6 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full text-[#00E5FF] transition hover:scale-105"
+          className="liquid-pill no-print fixed bottom-6 left-5 z-40 hidden h-11 w-11 items-center justify-center rounded-full text-[#00DDF5] transition hover:scale-105 sm:flex"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

@@ -26,8 +26,8 @@ interface BoundingBox {
 }
 
 const CATEGORIES: { label: string; color: string }[] = [
-  { label: "Vehicle", color: "#00E5FF" },
-  { label: "Pedestrian", color: "#8B5CF6" },
+  { label: "Vehicle", color: "#00DDF5" },
+  { label: "Pedestrian", color: "#A566FF" },
   { label: "Traffic Signal", color: "#F59E0B" },
   { label: "Device / Object", color: "#10B981" },
 ];
@@ -49,7 +49,7 @@ function generateSyntheticScene(key: SampleKey): string {
     ctx.fillRect(0, 0, 960, 320);
 
     // Road
-    ctx.fillStyle = "#0B101B";
+    ctx.fillStyle = "#0E1520";
     ctx.fillRect(0, 320, 960, 220);
     ctx.strokeStyle = "#475569";
     ctx.setLineDash([28, 22]);
@@ -101,7 +101,7 @@ function generateSyntheticScene(key: SampleKey): string {
     ctx.fillRect(727, 370, 8, 32);
   } else {
     // Synthetic Desk Workspace
-    ctx.fillStyle = "#0B101B";
+    ctx.fillStyle = "#0E1520";
     ctx.fillRect(0, 0, 960, 540);
     ctx.fillStyle = "#1E293B";
     ctx.fillRect(0, 360, 960, 180);
@@ -111,9 +111,9 @@ function generateSyntheticScene(key: SampleKey): string {
     ctx.fillRect(320, 110, 320, 190);
     ctx.fillStyle = "#0F172A";
     ctx.fillRect(334, 124, 292, 162);
-    ctx.fillStyle = "#00E5FF";
+    ctx.fillStyle = "#00DDF5";
     ctx.fillRect(360, 155, 140, 14);
-    ctx.fillStyle = "#8B5CF6";
+    ctx.fillStyle = "#A566FF";
     ctx.fillRect(360, 185, 210, 10);
     ctx.fillStyle = "#475569";
     ctx.fillRect(465, 300, 30, 60);
@@ -132,13 +132,13 @@ function generateSyntheticScene(key: SampleKey): string {
 
 const INITIAL_BOXES: Record<SampleKey, BoundingBox[]> = {
   street: [
-    { id: "b1", label: "Vehicle", x: 0.14, y: 0.58, w: 0.21, h: 0.22, color: "#00E5FF" },
+    { id: "b1", label: "Vehicle", x: 0.14, y: 0.58, w: 0.21, h: 0.22, color: "#00DDF5" },
     { id: "b2", label: "Traffic Signal", x: 0.51, y: 0.22, w: 0.055, h: 0.16, color: "#F59E0B" },
-    { id: "b3", label: "Pedestrian", x: 0.73, y: 0.51, w: 0.055, h: 0.24, color: "#8B5CF6" },
+    { id: "b3", label: "Pedestrian", x: 0.73, y: 0.51, w: 0.055, h: 0.24, color: "#A566FF" },
   ],
   workspace: [
     { id: "w1", label: "Device / Object", x: 0.33, y: 0.2, w: 0.34, h: 0.46, color: "#10B981" },
-    { id: "w2", label: "Device / Object", x: 0.35, y: 0.72, w: 0.3, h: 0.1, color: "#00E5FF" },
+    { id: "w2", label: "Device / Object", x: 0.35, y: 0.72, w: 0.3, h: 0.1, color: "#00DDF5" },
   ],
 };
 
@@ -302,7 +302,7 @@ export function AnnotationLabSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00E5FF] uppercase">
+            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00DDF5] uppercase">
               05 · Interactive AI Annotation Lab
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -315,13 +315,13 @@ export function AnnotationLabSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-[#00E5FF]/35 bg-[#00E5FF]/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#00E5FF]">
+            <span className="rounded-full border border-[#00DDF5]/35 bg-[#00DDF5]/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#00DDF5]">
               Annotations: {boxes.length}
             </span>
             <button
               type="button"
               onClick={() => setShowAnnotations((s) => !s)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#151B28] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#00E5FF]/40"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#141C28] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#00DDF5]/40"
             >
               {showAnnotations ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
               {showAnnotations ? "View Original" : "Show Annotated"}
@@ -330,7 +330,7 @@ export function AnnotationLabSection() {
               type="button"
               onClick={() => setFullscreen((f) => !f)}
               aria-label={fullscreen ? "Exit fullscreen workspace" : "Enter fullscreen workspace"}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#151B28] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#00E5FF]/40"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#141C28] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#00DDF5]/40"
             >
               {fullscreen ? (
                 <Minimize2 className="h-3.5 w-3.5" />
@@ -344,7 +344,7 @@ export function AnnotationLabSection() {
 
         <div
           className={`glass-panel rounded-3xl p-4 sm:p-6 ${
-            fullscreen ? "fixed inset-3 z-[75] overflow-y-auto bg-[#07090F]/98" : ""
+            fullscreen ? "fixed inset-3 z-[75] overflow-y-auto bg-[#080D14]/98" : ""
           }`}
         >
           {/* Toolbar */}
@@ -356,8 +356,8 @@ export function AnnotationLabSection() {
                 onClick={() => handleSwitchSample("street")}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   !isCustomImage && sampleKey === "street"
-                    ? "bg-[#00E5FF] text-[#07090F]"
-                    : "bg-[#151B28] text-slate-300 hover:bg-white/10"
+                    ? "bg-[#00DDF5] text-[#080D14]"
+                    : "bg-[#141C28] text-slate-300 hover:bg-white/10"
                 }`}
               >
                 Street Scene
@@ -367,8 +367,8 @@ export function AnnotationLabSection() {
                 onClick={() => handleSwitchSample("workspace")}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   !isCustomImage && sampleKey === "workspace"
-                    ? "bg-[#00E5FF] text-[#07090F]"
-                    : "bg-[#151B28] text-slate-300 hover:bg-white/10"
+                    ? "bg-[#00DDF5] text-[#080D14]"
+                    : "bg-[#141C28] text-slate-300 hover:bg-white/10"
                 }`}
               >
                 Workspace
@@ -385,9 +385,9 @@ export function AnnotationLabSection() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#151B28] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#00E5FF]/50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#141C28] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-[#00DDF5]/50"
               >
-                <Upload className="h-3.5 w-3.5 text-[#00E5FF]" />
+                <Upload className="h-3.5 w-3.5 text-[#00DDF5]" />
                 Local Image
               </button>
             </div>
@@ -402,7 +402,7 @@ export function AnnotationLabSection() {
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                     selectedCategory.label === cat.label
                       ? "border-white/50 bg-white/15 text-white"
-                      : "border-white/10 bg-[#07090F]/70 text-slate-300"
+                      : "border-white/10 bg-[#080D14]/70 text-slate-300"
                   }`}
                 >
                   <span
@@ -421,7 +421,7 @@ export function AnnotationLabSection() {
                 onClick={handleUndo}
                 disabled={historyIndex <= 0}
                 aria-label="Undo annotation"
-                className="rounded-lg border border-white/10 bg-[#151B28] p-1.5 text-slate-200 disabled:opacity-40"
+                className="rounded-lg border border-white/10 bg-[#141C28] p-1.5 text-slate-200 disabled:opacity-40"
               >
                 <Undo2 className="h-4 w-4" />
               </button>
@@ -430,14 +430,14 @@ export function AnnotationLabSection() {
                 onClick={handleRedo}
                 disabled={historyIndex >= history.length - 1}
                 aria-label="Redo annotation"
-                className="rounded-lg border border-white/10 bg-[#151B28] p-1.5 text-slate-200 disabled:opacity-40"
+                className="rounded-lg border border-white/10 bg-[#141C28] p-1.5 text-slate-200 disabled:opacity-40"
               >
                 <Redo2 className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#151B28] px-2.5 py-1.5 text-xs text-slate-200 hover:border-white/25"
+                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#141C28] px-2.5 py-1.5 text-xs text-slate-200 hover:border-white/25"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset
@@ -445,7 +445,7 @@ export function AnnotationLabSection() {
               <button
                 type="button"
                 onClick={handleExportJson}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#8B5CF6] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#A566FF] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export JSON
@@ -462,7 +462,7 @@ export function AnnotationLabSection() {
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
-                className="relative aspect-video w-full touch-none overflow-hidden rounded-2xl border border-white/15 bg-[#07090F] select-none cursor-crosshair"
+                className="relative aspect-video w-full touch-none overflow-hidden rounded-2xl border border-white/15 bg-[#080D14] select-none cursor-crosshair"
               >
                 {imageSrc && (
                   <img
@@ -496,7 +496,7 @@ export function AnnotationLabSection() {
                       >
                         <span
                           style={{ backgroundColor: box.color }}
-                          className="absolute -top-5 left-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-[#07090F] whitespace-nowrap"
+                          className="absolute -top-5 left-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-[#080D14] whitespace-nowrap"
                         >
                           {box.label}
                         </span>
@@ -526,7 +526,7 @@ export function AnnotationLabSection() {
             </div>
 
             {/* Annotation Inspector Panel */}
-            <div className="flex flex-col rounded-2xl border border-white/10 bg-[#07090F]/80 p-4 lg:col-span-4">
+            <div className="flex flex-col rounded-2xl border border-white/10 bg-[#080D14]/80 p-4 lg:col-span-4">
               <h3 className="font-display text-sm font-bold text-white">
                 Bounding Boxes ({boxes.length})
               </h3>
@@ -542,8 +542,8 @@ export function AnnotationLabSection() {
                       onClick={() => setSelectedBoxId(box.id)}
                       className={`flex items-center justify-between gap-2 rounded-xl border p-2.5 text-xs transition ${
                         selectedBoxId === box.id
-                          ? "border-[#00E5FF] bg-[#151B28]"
-                          : "border-white/10 bg-[#151B28]/50"
+                          ? "border-[#00DDF5] bg-[#141C28]"
+                          : "border-white/10 bg-[#141C28]/50"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
@@ -556,7 +556,7 @@ export function AnnotationLabSection() {
                             aria-label={`Category for box ${index + 1}`}
                             value={box.label}
                             onChange={(e) => handleChangeBoxLabel(box.id, e.target.value)}
-                            className="w-full rounded bg-[#07090F] px-1.5 py-0.5 text-xs text-white focus:outline-none"
+                            className="w-full rounded bg-[#080D14] px-1.5 py-0.5 text-xs text-white focus:outline-none"
                           >
                             {CATEGORIES.map((c) => (
                               <option key={c.label} value={c.label}>

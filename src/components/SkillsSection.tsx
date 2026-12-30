@@ -5,6 +5,7 @@ import {
   Brain,
   Code2,
   Database,
+  Globe,
   Network,
   Sparkles,
   Terminal,
@@ -14,12 +15,13 @@ import { SKILL_CATEGORIES } from "@/data/portfolio";
 import { LiquidGlassCard } from "./LiquidGlassCard";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  programming: <Code2 className="h-5 w-5 text-[#00E5FF]" />,
-  "ai-data": <Database className="h-5 w-5 text-[#8B5CF6]" />,
-  "dev-tools": <Terminal className="h-5 w-5 text-[#00E5FF]" />,
-  networking: <Network className="h-5 w-5 text-[#8B5CF6]" />,
-  "software-creative": <Wrench className="h-5 w-5 text-[#00E5FF]" />,
-  professional: <Brain className="h-5 w-5 text-[#8B5CF6]" />,
+  programming: <Code2 className="h-5 w-5 text-[#00DDF5]" />,
+  web: <Globe className="h-5 w-5 text-[#A566FF]" />,
+  "ai-data": <Database className="h-5 w-5 text-[#A566FF]" />,
+  "dev-tools": <Terminal className="h-5 w-5 text-[#00DDF5]" />,
+  networking: <Network className="h-5 w-5 text-[#A566FF]" />,
+  "software-creative": <Wrench className="h-5 w-5 text-[#00DDF5]" />,
+  professional: <Brain className="h-5 w-5 text-[#A566FF]" />,
 };
 
 export function SkillsSection() {
@@ -35,14 +37,14 @@ export function SkillsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00E5FF] uppercase">
+            <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#00DDF5] uppercase">
               03 · Skill Galaxy
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Technical &amp; Professional Skills
             </h2>
             <p className="mt-3 text-sm text-slate-400 sm:text-base">
-              Verified capabilities across programming, AI data workflows, networking, and
+              Verified capabilities across programming, web development, AI data workflows, networking, and
               creative software tools.
             </p>
           </div>
@@ -60,8 +62,8 @@ export function SkillsSection() {
                 onClick={() => setActiveCategory("all")}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                   activeCategory === "all"
-                    ? "border-[#00E5FF] bg-[#00E5FF]/15 text-[#00E5FF]"
-                    : "border-white/10 bg-[#151B28]/70 text-slate-300 hover:border-white/25"
+                    ? "border-[#00DDF5] bg-[#00DDF5]/15 text-[#00DDF5]"
+                    : "border-white/10 bg-[#141C28]/70 text-slate-300 hover:border-white/25"
                 }`}
               >
                 <Sparkles className="h-3 w-3" />
@@ -76,8 +78,8 @@ export function SkillsSection() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                     activeCategory === cat.id
-                      ? "border-[#00E5FF] bg-[#00E5FF]/15 text-[#00E5FF]"
-                      : "border-white/10 bg-[#151B28]/70 text-slate-300 hover:border-white/25"
+                      ? "border-[#00DDF5] bg-[#00DDF5]/15 text-[#00DDF5]"
+                      : "border-white/10 bg-[#141C28]/70 text-slate-300 hover:border-white/25"
                   }`}
                 >
                   {cat.title}
@@ -90,11 +92,11 @@ export function SkillsSection() {
           {visibleCategories.map((category) => (
             <LiquidGlassCard
               key={category.id}
-              className="flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00E5FF]/35"
+              className="flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#00DDF5]/35"
             >
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#07090F]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#080D14]">
                     {CATEGORY_ICONS[category.id]}
                   </div>
                   <h3 className="font-display text-lg font-bold text-white">{category.title}</h3>
@@ -107,7 +109,7 @@ export function SkillsSection() {
                   {category.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-lg border border-white/10 bg-[#07090F]/80 px-3 py-1.5 text-xs font-medium text-slate-200"
+                      className="rounded-lg border border-white/10 bg-[#080D14]/80 px-3 py-1.5 text-xs font-medium text-slate-200"
                     >
                       {skill}
                     </li>

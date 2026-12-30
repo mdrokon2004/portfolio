@@ -17,8 +17,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #07090F 0%, #151B28 55%, #07090F 100%)",
-          color: "#F1F5F9",
+          background: "linear-gradient(135deg, #080D14 0%, #141C28 55%, #080D14 100%)",
+          color: "#E8EDF5",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,7 +31,7 @@ export default function Image() {
               fontSize: "24px",
               fontWeight: 700,
               letterSpacing: "0.18em",
-              color: "#00E5FF",
+              color: "#00DDF5",
             }}
           >
             {SITE_CONFIG.brand}
@@ -56,7 +56,7 @@ export default function Image() {
           <div style={{ fontSize: "28px", color: "#CBD5E1" }}>
             {PERSONAL_INFO.title}
           </div>
-          <div style={{ fontSize: "24px", color: "#8B5CF6", fontWeight: 600 }}>
+          <div style={{ fontSize: "24px", color: "#A566FF", fontWeight: 600 }}>
             {SITE_CONFIG.tagline}
           </div>
         </div>

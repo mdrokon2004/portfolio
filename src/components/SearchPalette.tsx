@@ -227,21 +227,21 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps) {
   const renderIcon = (icon: SearchItem["icon"]) => {
     switch (icon) {
       case "experience":
-        return <Briefcase className="h-4 w-4 text-[#00E5FF]" />;
+        return <Briefcase className="h-4 w-4 text-[#00DDF5]" />;
       case "project":
-        return <FolderKanban className="h-4 w-4 text-[#8B5CF6]" />;
+        return <FolderKanban className="h-4 w-4 text-[#A566FF]" />;
       case "skill":
-        return <Code2 className="h-4 w-4 text-[#00E5FF]" />;
+        return <Code2 className="h-4 w-4 text-[#00DDF5]" />;
       case "education":
-        return <GraduationCap className="h-4 w-4 text-[#8B5CF6]" />;
+        return <GraduationCap className="h-4 w-4 text-[#A566FF]" />;
       case "achievement":
-        return <Award className="h-4 w-4 text-[#00E5FF]" />;
+        return <Award className="h-4 w-4 text-[#00DDF5]" />;
       case "research":
-        return <Sparkles className="h-4 w-4 text-[#8B5CF6]" />;
+        return <Sparkles className="h-4 w-4 text-[#A566FF]" />;
       case "resume":
-        return <FileText className="h-4 w-4 text-[#00E5FF]" />;
+        return <FileText className="h-4 w-4 text-[#00DDF5]" />;
       case "contact":
-        return <Mail className="h-4 w-4 text-[#00E5FF]" />;
+        return <Mail className="h-4 w-4 text-[#00DDF5]" />;
     }
   };
 
@@ -258,7 +258,7 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-          <Search className="h-5 w-5 text-[#00E5FF]" />
+          <Search className="h-5 w-5 text-[#00DDF5]" />
           <input
             ref={inputRef}
             type="text"
@@ -295,12 +295,12 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps) {
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
                         isSelected
-                          ? "bg-[#00E5FF]/15 text-white"
+                          ? "bg-[#00DDF5]/15 text-white"
                           : "text-slate-300 hover:bg-white/5"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#151B28]">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#141C28]">
                           {renderIcon(item.icon)}
                         </div>
                         <div className="min-w-0">
@@ -310,7 +310,7 @@ export function SearchPalette({ open, onClose }: SearchPaletteProps) {
                           <div className="truncate text-xs text-slate-400">{item.subtitle}</div>
                         </div>
                       </div>
-                      <span className="shrink-0 rounded-full border border-white/10 bg-[#151B28] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                      <span className="shrink-0 rounded-full border border-white/10 bg-[#141C28] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
                         {item.category}
                       </span>
                     </button>

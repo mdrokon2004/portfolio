@@ -71,14 +71,14 @@ export function InteractiveCursor() {
         height: hoveringInteractive ? "52px" : "34px",
         borderRadius: "9999px",
         border: isDark
-          ? "1px solid rgba(0, 229, 255, 0.35)"
+          ? "1px solid rgba(0, 221, 245, 0.35)"
           : "1px solid rgba(2, 132, 199, 0.35)",
         background: hoveringInteractive
           ? isDark
-            ? "radial-gradient(circle, rgba(0,229,255,0.16) 0%, transparent 72%)"
+            ? "radial-gradient(circle, rgba(0,221,245,0.16) 0%, transparent 72%)"
             : "radial-gradient(circle, rgba(2,132,199,0.14) 0%, transparent 72%)"
           : isDark
-            ? "radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 72%)"
+            ? "radial-gradient(circle, rgba(165,102,255,0.1) 0%, transparent 72%)"
             : "radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 72%)",
         transitionProperty: "width, height, background, border-color, opacity",
         transitionDuration: "200ms",

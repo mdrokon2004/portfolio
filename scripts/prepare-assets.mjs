@@ -18,6 +18,10 @@ await sharp(portraitSrc)
   .resize({ width: 960, height: 960, fit: "inside", withoutEnlargement: true })
   .png({ quality: 90, compressionLevel: 9 })
   .toFile(portraitDest);
+await sharp(portraitDest)
+  .resize(800)
+  .webp({ quality: 86 })
+  .toFile(portraitDest.replace(".png", ".webp"));
 console.log("Prepared portrait:", portraitDest);
 
 // 2. Copy company logos
@@ -87,7 +91,7 @@ async function generateResumePdf() {
   const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "");
-  const portfolioUrl = siteUrl || "https://rokonuzzaman.vercel.app";
+  const portfolioUrl = siteUrl || "https://rokonuzzaman-theta.vercel.app";
 
   const dark = rgb(0.06, 0.09, 0.16);
   const muted = rgb(0.35, 0.42, 0.52);
@@ -111,8 +115,12 @@ async function generateResumePdf() {
   };
 
   // Header with embedded professional photograph on left, info in middle, QR on right
-  const photoBytes = fs.readFileSync(portraitDest);
-  const photoImage = await pdfDoc.embedPng(photoBytes);
+  const photoBytes = await sharp(portraitDest)
+    .resize({ width: 320, height: 320, fit: "cover", position: "top" })
+    .flatten({ background: "#FFFFFF" })
+    .jpeg({ quality: 88 })
+    .toBuffer();
+  const photoImage = await pdfDoc.embedJpg(photoBytes);
   page.drawImage(photoImage, { x: left, y: 696, width: 64, height: 64 });
 
   const headerX = left + 76;
@@ -127,7 +135,7 @@ async function generateResumePdf() {
     muted
   );
   drawText(
-    `linkedin.com/in/md-rokonuzzaman-rokon-1919a8329  |  ${portfolioUrl}${siteUrl ? "" : " (Proposed)"}`,
+    `linkedin.com/in/md-rokonuzzaman-rokon-1919a8329  |  ${portfolioUrl.replace("https://", "")}`,
     headerX,
     701,
     8.2,
@@ -146,15 +154,15 @@ async function generateResumePdf() {
 
   y = 682;
   drawLine(y);
-  y -= 18;
+  y -= 15;
 
   // Summary
   drawText("PROFESSIONAL SUMMARY", left, y, 10.5, fontBold, accent);
   y -= 14;
   const summaryLines = [
-    "Computer Science & Engineering undergraduate at Daffodil International University with practical part-time",
-    "experience in AI data annotation and image labeling. Passionate about artificial intelligence, computer",
-    "vision, software development, and building clean, accessible digital solutions.",
+    "Computer Science & Engineering undergraduate at Daffodil International University who builds web apps and",
+    "Python tools, with part-time experience in AI data annotation and image labeling. Passionate about artificial",
+    "intelligence, software development, and building meaningful digital solutions.",
   ];
   for (const line of summaryLines) {
     drawText(line, left, y, 9.5, fontReg, dark);
@@ -163,11 +171,11 @@ async function generateResumePdf() {
 
   y -= 6;
   drawLine(y);
-  y -= 18;
+  y -= 15;
 
   // Experience
   drawText("PROFESSIONAL EXPERIENCE", left, y, 10.5, fontBold, accent);
-  y -= 15;
+  y -= 13;
   const expRows = [
     ["Genmorphics AI Solution", "Data & Image Annotator (Part-time)", "September 2026 - Present"],
     ["SME Careers", "Data & Image Annotator (Part-time)", "September 2026 - Present"],
@@ -178,15 +186,15 @@ async function generateResumePdf() {
     drawText(dur, right - fontReg.widthOfTextAtSize(dur, 9), y, 9, fontReg, muted);
     y -= 13;
     drawText(role, left, y, 9.5, fontReg, muted);
-    y -= 16;
+    y -= 14;
   }
 
   drawLine(y);
-  y -= 18;
+  y -= 15;
 
   // Education
   drawText("EDUCATION", left, y, 10.5, fontBold, accent);
-  y -= 15;
+  y -= 13;
   const eduRows = [
     ["Daffodil International University", "B.Sc. in Computer Science & Engineering", "Currently studying"],
     ["Kushtia Govt. Central College", "Higher Secondary Certificate (Science) - GPA: 5.00/5.00", "2022"],
@@ -197,17 +205,18 @@ async function generateResumePdf() {
     drawText(yr, right - fontReg.widthOfTextAtSize(yr, 9), y, 9, fontReg, muted);
     y -= 13;
     drawText(deg, left, y, 9.5, fontReg, muted);
-    y -= 15;
+    y -= 14;
   }
 
   drawLine(y);
-  y -= 18;
+  y -= 15;
 
   // Technical Skills
   drawText("TECHNICAL & PROFESSIONAL SKILLS", left, y, 10.5, fontBold, accent);
-  y -= 15;
+  y -= 13;
   const skillRows = [
     ["Programming:", "C, C++, Python, Java"],
+    ["Web Development:", "React, Next.js, TypeScript, JavaScript, Tailwind CSS, Three.js, PHP, MySQL"],
     ["AI & Data:", "Data Annotation, Image Annotation, Image Labeling, Prompt Engineering"],
     ["Development Tools:", "GitHub, Vercel, Google Antigravity"],
     ["Networking:", "Cisco Packet Tracer, Network Simulation, Static Routing, RIP Routing"],
@@ -217,32 +226,33 @@ async function generateResumePdf() {
   for (const [cat, vals] of skillRows) {
     drawText(`${cat} `, left, y, 9.5, fontBold, dark);
     drawText(vals, left + 115, y, 9.5, fontReg, dark);
-    y -= 14;
+    y -= 13;
   }
 
-  y -= 4;
+  y -= 2;
   drawLine(y);
-  y -= 18;
-
-  // Projects (5 verified projects)
-  drawText("PROJECTS", left, y, 10.5, fontBold, accent);
   y -= 15;
+
+  // Projects
+  drawText("PROJECTS", left, y, 10.5, fontBold, accent);
+  y -= 13;
   const projRows = [
+    ["RegexForge — Interactive Regex Engine", "Custom Python regex compiler (Lexer, AST, NFA/DFA) with an interactive web interface | regexforge.onrender.com"],
     ["RENSTONE E-commerce", "Custom-coded luxury e-commerce website (watches, pendants, rings, accessories) | renstone.vercel.app"],
+    ["DIU Lost & Found", "Campus lost and found system in PHP and MySQL, team of five | github.com/mdrokon2004/lost-and-found-management-system-diu"],
     ["Hospital Management System", "Academic C programming project using data structures for doctor and patient records."],
     ["Computer Network Simulation", "Academic Cisco Packet Tracer exercises covering static routing and RIP configuration."],
     ["Numerical Methods — Linear System Solver", "Python & Streamlit app solving Ax = b via Gauss-Jacobi and Gauss-Seidel | github.com/mdrokon2004/Numerical-Methods-Project"],
-    ["RegexForge — Interactive Regex Engine", "Custom Python regex compiler (Lexer, AST, NFA/DFA) | github.com/mdrokon2004/RegexForge-Interactive-Regex-Engine"],
   ];
   for (const [title, desc] of projRows) {
     drawText(title, left, y, 9.5, fontBold, dark);
-    y -= 11.5;
+    y -= 11;
     drawText(desc, left, y, 8.3, fontReg, muted);
-    y -= 13.5;
+    y -= 12.5;
   }
 
   drawLine(y);
-  y -= 18;
+  y -= 15;
 
   // Activities
   drawText("ACTIVITIES & TRAINING (2024)", left, y, 10.5, fontBold, accent);

@@ -45,7 +45,7 @@ export function ScrollJourneyIndicator() {
         className="no-print fixed top-0 right-0 left-0 z-[60] h-[2px] bg-transparent xl:hidden"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#00E5FF] to-[#8B5CF6] transition-[width] duration-150"
+          className="h-full bg-gradient-to-r from-[#00DDF5] to-[#A566FF] transition-[width] duration-150"
           style={{ width: `${progress * 100}%` }}
         />
       </div>
@@ -58,7 +58,7 @@ export function ScrollJourneyIndicator() {
         <div className="liquid-pill flex flex-col items-center gap-2 rounded-full px-2 py-3">
           <div className="relative h-24 w-[3px] overflow-hidden rounded-full bg-white/10">
             <div
-              className="w-full rounded-full bg-gradient-to-b from-[#00E5FF] to-[#8B5CF6]"
+              className="w-full rounded-full bg-gradient-to-b from-[#00DDF5] to-[#A566FF]"
               style={{ height: `${Math.max(8, progress * 100)}%` }}
             />
           </div>
@@ -74,11 +74,11 @@ export function ScrollJourneyIndicator() {
                   aria-label={`Jump to ${item.label}`}
                   className={`group relative flex h-3 w-3 items-center justify-center rounded-full transition-all ${
                     active
-                      ? "scale-125 bg-[#00E5FF] shadow-[0_0_10px_#00E5FF]"
-                      : "bg-slate-400/40 hover:bg-[#00E5FF]/70"
+                      ? "scale-125 bg-[#00DDF5] shadow-[0_0_10px_#00DDF5]"
+                      : "bg-slate-400/40 hover:bg-[#00DDF5]/70"
                   }`}
                 >
-                  <span className="pointer-events-none absolute right-6 rounded-md bg-[#0B101B] px-2 py-0.5 text-[10px] font-medium text-white opacity-0 shadow-md transition group-hover:opacity-100 whitespace-nowrap">
+                  <span className="pointer-events-none absolute right-6 rounded-md bg-[#0E1520] px-2 py-0.5 text-[10px] font-medium text-white opacity-0 shadow-md transition group-hover:opacity-100 whitespace-nowrap">
                     {item.label}
                   </span>
                 </a>

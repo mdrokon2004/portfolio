@@ -43,7 +43,7 @@ export function LiquidGlassCard({ children, className = "" }: LiquidGlassCardPro
           : undefined,
         transition: tilt.active ? "transform 120ms ease-out" : "transform 420ms ease-out",
       }}
-      className={`liquid-glass relative overflow-hidden ${className}`}
+      className={`liquid-glass glow-card relative overflow-hidden ${className}`}
     >
       {/* Dynamic specular glass highlight */}
       {allowTilt && tilt.active && (
@@ -51,7 +51,7 @@ export function LiquidGlassCard({ children, className = "" }: LiquidGlassCardPro
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-200"
           style={{
-            background: `radial-gradient(280px circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 229, 255, 0.12), transparent 65%)`,
+            background: `radial-gradient(280px circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 221, 245, 0.12), transparent 65%)`,
           }}
         />
       )}
